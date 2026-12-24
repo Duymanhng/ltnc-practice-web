@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập LTNC COMP294 — Luyện Code & Chấm Tự Động</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">Py</div>
+      <div>
+        <h1>LTNC COMP294 · Luyện Code Thực Hành</h1>
+        <p class="subtitle">Từ cơ bản đến mục tiêu 7.0–7.5 điểm · Chấm tự động + Kiểm tra giao tiếp người dùng</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="py-status" id="pyStatus" title="Trạng thái trình chạy Python trong trình duyệt">
+        <span class="dot loading"></span>
+        <span id="pyStatusText">Đang tải Python...</span>
+      </div>
+      <div class="progress-pill">
+        <span id="progressText">0/14 đạt</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <button class="btn btn-secondary" id="btnRoadmap">Hướng ôn 7–7.5đ</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="filter-bar" id="filterBar">
+        <button class="chip active" data-filter="all">Tất cả (14)</button>
+        <button class="chip" data-filter="1">Cơ bản</button>
+        <button class="chip" data-filter="2">List & File</button>
+        <button class="chip" data-filter="3">Dict & Xâu</button>
+        <button class="chip" data-filter="4">OOP</button>
+      </div>
+      <div class="problem-list" id="problemList"></div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Problem Panel -->
+      <section class="panel problem-panel">
+        <div class="problem-header">
+          <div class="badges" id="problemBadges"></div>
+          <h2 id="problemTitle">Chọn một bài để bắt đầu</h2>
+          <p class="problem-source" id="problemSource"></p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="desc">Đề bài</button>
+          <button class="tab" data-tab="io">Ví dụ & File</button>
+          <button class="tab" data-tab="hint">Gợi ý & Code mẫu</button>
+        </div>
+
+        <div class="tab-body active" id="tabDesc">
+          <div class="callout-ux" id="uxRequirement"></div>
+          <div class="desc-content" id="problemDesc"></div>
+        </div>
+
+        <div class="tab-body" id="tabIo">
+          <div id="problemSamples"></div>
+        </div>
+
+        <div class="tab-body" id="tabHint">
+          <div class="hint-box" id="problemHint"></div>
+          <div class="solution-wrapper">
+            <button class="btn btn-secondary btn-sm" id="btnToggleSolution">Hiện code mẫu tham khảo</button>
+            <pre class="code-preview hidden" id="solutionCode"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editor & Grader Panel -->
+      <section class="panel editor-panel">
+        <div class="editor-toolbar">
+          <div class="file-label" id="fileLabel">bai1.py</div>
+          <div class="toolbar-buttons">
+            <button class="btn btn-ghost btn-sm" id="btnReset" title="Khôi phục code khởi đầu">Khôi phục mẫu</button>
+            <button class="btn btn-secondary btn-sm" id="btnRun">▶ Chạy thử</button>
+            <button class="btn btn-primary btn-sm" id="btnGrade">✓ Chấm tự động</button>
+          </div>
+        </div>
+
+        <div class="editor-container">
+          <div class="line-numbers" id="lineNumbers">1</div>
+          <textarea
+            id="codeEditor"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            placeholder="Viết code Python của bạn ở đây..."
+          ></textarea>
+        </div>
+
+        <div class="console-section">
+          <div class="console-tabs">
+            <button class="ctab active" data-ctab="grade">Kết quả chấm bài</button>
+            <button class="ctab" data-ctab="run">Chạy thử (Stdin/File)</button>
+          </div>
+
+          <div class="console-body active" id="ctabGrade">
+            <div class="grade-empty" id="gradeResult">
+              Nhấn <strong>Chấm tự động</strong> để kiểm tra test case (80%) và quy tắc giao tiếp người dùng <code>input("...")</code> (20%).
+            </div>
+          </div>
+
+          <div class="console-body" id="ctabRun">
+            <div class="run-grid">
+              <div>
+                <label class="mini-label" id="customInputLabel">Dữ liệu nhập thử (Stdin):</label>
+                <textarea id="customInput" spellcheck="false" placeholder="Nhập dữ liệu test..."></textarea>
+              </div>
+              <div>
+                <label class="mini-label">Kết quả chạy (Stdout / File .out):</label>
+                <pre class="run-output" id="runOutput">Chưa chạy chương trình.</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Roadmap Modal -->
+  <div class="modal-backdrop hidden" id="roadmapModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Hướng ôn tập thực hành LTNC đạt 7.0 – 7.5 điểm</h2>
+        <button class="btn-close" id="btnCloseRoadmap" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="roadmap-alert">
+          <strong>Phân tích từ điểm giữa kì (5.5đ bài thi) & Đề thi thử cuối kì:</strong>
+          Trong đề cuối kì 4 câu (mỗi câu 2.5đ, làm trong 120 phút), bạn <strong>không cần hoàn hảo 100% mọi câu khó</strong>. Chiến thuật chắc chắn để đạt <strong>7.0–7.5đ</strong> là ăn trọn Bài 1, ăn chắc 80–100% Bài 2, lấy 60–80% Bài 3 (Dictionary/Xâu), và ăn phần khung OOP kế thừa ở Bài 4.
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="rm-card">
+            <span class="rm-tag tag-1">Chặng 1 · Mục tiêu +2.5đ</span>
+            <h3>Cơ bản, Vòng lặp & Hàm</h3>
+            <ul>
+              <li>Làm chắc: <strong>Tính tổng biểu thức</strong> (<code>math.factorial</code>), <strong>Hình kim cương số</strong> (vòng lặp lồng nhau), <strong>Tam giác sao file</strong>.</li>
+              <li>Thuộc lòng 4 hàm số học: <code>la_nguyen_to(n)</code>, <code>la_chinh_phuong(n)</code>, <code>la_doi_xung(n)</code>, <code>math.gcd(a, b)</code>.</li>
+              <li><strong>Thời gian phòng thi:</strong> 20 phút đầu.</li>
+            </ul>
+          </div>
+          <div class="rm-card">
+            <span class="rm-tag tag-2">Chặng 2 · Mục tiêu +2.0đ</span>
+            <h3>List 1D & Đọc/Ghi File</h3>
+            <ul>
+              <li>Thuộc mẫu đọc file an toàn: <code>with open("ten.inp", "r", encoding="utf-8") as f:</code>.</li>
+              <li>Xử lý tách số nhiều dòng: <code>[int(x) for x in f.read().split()]</code>.</li>
+              <li>Luyện kỹ: lọc trùng giữ thứ tự, sắp xếp chẵn tăng / lẻ giảm, đếm cặp nguyên tố cùng nhau.</li>
+              <li><strong>Thời gian phòng thi:</strong> 30 phút.</li>
+            </ul>
+          </div>
+          <div class="rm-card">
+            <span class="rm-tag tag-3">Chặng 3 · Mục tiêu +1.5đ</span>
+            <h3>Dictionary & Xử lý xâu</h3>
+            <ul>
+              <li>Chuẩn hóa họ tên: <code>" ".join(s.split()).title()</code>.</li>
+              <li>Cấu trúc Dict đếm & tính điểm (bài <strong>Seagames 32</strong>), sắp xếp bằng <code>sorted(d.items(), key=lambda x: -x[1])</code>.</li>
+              <li>Kiểm tra kí tự: <code>islower()</code>, <code>isupper()</code>, <code>isdigit()</code>.</li>
+              <li><strong>Thời gian phòng thi:</strong> 30 phút.</li>
+            </ul>
+          </div>
+          <div class="rm-card">
+            <span class="rm-tag tag-4">Chặng 4 · Mục tiêu +1.5–2.0đ</span>
+            <h3>OOP Kế thừa (rất dễ ăn điểm)</h3>
+            <ul>
+              <li>Đề cuối kì thường có dạng cố định: lớp cha + 2 lớp con kế thừa (<code>super().__init__</code>), hàm <code>nhap()</code>, hàm kiểm tra điều kiện (<code>la_xuat_sac()</code> / <code>la_sieu_xe()</code>).</li>
+              <li>Lưu chung trong 1 list và gọi cùng tên phương thức (đa hình).</li>
+              <li><strong>Thời gian phòng thi:</strong> 30 phút (+10 phút rà soát).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <h3>Checklist nộp bài theo yêu cầu giảng viên</h3>
+          <ul>
+            <li>✅ Mọi lệnh <code>input(...)</code> đều có chuỗi hướng dẫn rõ ràng, ví dụ: <code>n = int(input("Nhập số lượng phần tử n: "))</code>.</li>
+            <li>✅ Kết quả <code>print(...)</code> ghi rõ nhãn dễ hiểu (ví dụ: <code>print(f"Kết quả là: {s:.6f}")</code>).</li>
+            <li>✅ Ghi comment <strong>Họ tên & Mã sinh viên</strong> ở đầu mỗi file nộp.</li>
+            <li>✅ Đặt đúng tên file theo đề (<code>bai1.py</code>..<code>bai4.py</code> hoặc <code>MaSV_Bai01.py</code>), cùng thư mục với file dữ liệu <code>.inp</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="problems.js"></script>
+  <script src="grader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

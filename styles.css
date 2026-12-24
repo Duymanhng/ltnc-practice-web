@@ -38,38 +38,7 @@ body {
   line-height: 1.55;
 }
 
-code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-toolbar-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.tok-legend {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  opacity: 0.92;
-  white-space: nowrap;
-}
-.tok-legend .leg::before {
-  content: '●';
-  margin-right: 3px;
-  font-size: 9px;
-}
-.leg.kw { color: #a855f7; }
-.leg.bi { color: #60a5fa; }
-.leg.str { color: #4ade80; }
-.leg.num { color: #f87171; }
-.leg.cmt { color: #94a3b8; }
-
-@media (max-width: 1250px) {
-  .tok-legend { display: none; }
-}
-
-.file-label {
+code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .file-label {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -708,14 +677,19 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
   margin: 0;
   padding: 14px;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 22px;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  word-spacing: 0;
   tab-size: 4;
   white-space: pre;
   overflow: auto;
   border: none;
   outline: none;
   box-sizing: border-box;
+  text-align: left;
+  display: block;
 }
 
 .code-highlight {
@@ -723,6 +697,11 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
   color: #1e293b;
   background: #ffffff;
   z-index: 1;
+}
+
+.code-highlight span {
+  display: inline;
+  line-height: 22px;
 }
 
 #codeEditor {
@@ -751,11 +730,12 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
 .tok-self { color: #b45309; font-style: italic; }
 
 .line-numbers {
+  display: block;
   width: 46px;
   padding: 14px 8px;
   text-align: right;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 22px;
   color: #64748b;
   background: #f1f5f9;
   border-right: 1px solid #cbd5e1;

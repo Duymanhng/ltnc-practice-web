@@ -59,11 +59,11 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
   margin-right: 3px;
   font-size: 9px;
 }
-.leg.kw { color: #c084fc; }
-.leg.bi { color: #38bdf8; }
+.leg.kw { color: #a855f7; }
+.leg.bi { color: #60a5fa; }
 .leg.str { color: #4ade80; }
-.leg.num { color: #fbbf24; }
-.leg.cmt { color: #7c8ea6; }
+.leg.num { color: #f87171; }
+.leg.cmt { color: #94a3b8; }
 
 @media (max-width: 1250px) {
   .tok-legend { display: none; }
@@ -617,13 +617,14 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
 }
 .code-preview {
   margin-top: 10px;
-  background: var(--bg-code);
-  border: 1px solid var(--border);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
   border-radius: var(--radius);
   padding: 12px;
   font-size: 12px;
+  line-height: 1.6;
   overflow-x: auto;
-  color: #cbd5e1;
+  color: #1e293b;
 }
 .hidden { display: none !important; }
 
@@ -664,11 +665,11 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
   margin-right: 3px;
   font-size: 9px;
 }
-.leg.kw { color: #c084fc; }
-.leg.bi { color: #38bdf8; }
+.leg.kw { color: #a855f7; }
+.leg.bi { color: #60a5fa; }
 .leg.str { color: #4ade80; }
-.leg.num { color: #fbbf24; }
-.leg.cmt { color: #7c8ea6; }
+.leg.num { color: #f87171; }
+.leg.cmt { color: #94a3b8; }
 
 @media (max-width: 1250px) {
   .tok-legend { display: none; }
@@ -698,7 +699,7 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
   flex: 1;
   position: relative;
   overflow: hidden;
-  background: var(--bg-code);
+  background: #ffffff;
 }
 
 .code-highlight, #codeEditor {
@@ -707,7 +708,7 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
   margin: 0;
   padding: 14px;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.6;
   tab-size: 4;
   white-space: pre;
@@ -719,8 +720,8 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
 
 .code-highlight {
   pointer-events: none;
-  color: #f1f5f9;
-  background: transparent;
+  color: #1e293b;
+  background: #ffffff;
   z-index: 1;
 }
 
@@ -730,34 +731,34 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-too
   resize: none;
   background: transparent;
   color: transparent;
-  caret-color: #f8fafc;
+  caret-color: #0f172a;
   z-index: 2;
 }
 
 #codeEditor::selection {
-  background: rgba(99, 102, 241, 0.35);
+  background: rgba(59, 130, 246, 0.25);
 }
 
-/* Thonny-inspired Python Syntax Colors */
-.tok-kw { color: #c084fc; font-weight: 600; }
-.tok-def { color: #fde047; font-weight: 600; }
-.tok-bi { color: #38bdf8; }
-.tok-str { color: #4ade80; }
-.tok-num { color: #fbbf24; }
-.tok-cmt { color: #7c8ea6; font-style: italic; }
-.tok-op { color: #f472b6; }
-.tok-punc { color: #94a3b8; }
-.tok-self { color: #fb923c; font-style: italic; }
+/* Thonny Light Python Syntax Colors (nền trắng, chữ tím / xanh đậm / xanh lá) */
+.tok-kw { color: #7c3aed; font-weight: 700; }
+.tok-def { color: #0369a1; font-weight: 700; }
+.tok-bi { color: #1d4ed8; font-weight: 600; }
+.tok-str { color: #15803d; }
+.tok-num { color: #b91c1c; }
+.tok-cmt { color: #64748b; font-style: italic; }
+.tok-op { color: #9333ea; font-weight: 600; }
+.tok-punc { color: #334155; }
+.tok-self { color: #b45309; font-style: italic; }
 
 .line-numbers {
-  width: 44px;
+  width: 46px;
   padding: 14px 8px;
   text-align: right;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.6;
-  color: #475569;
-  background: #090e1a;
-  border-right: 1px solid var(--border-soft);
+  color: #64748b;
+  background: #f1f5f9;
+  border-right: 1px solid #cbd5e1;
   user-select: none;
   overflow: hidden;
   white-space: pre;

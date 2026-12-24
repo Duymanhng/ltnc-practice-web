@@ -191,8 +191,137 @@ print(f"s2 = {s2:.3f}")
     ]
   },
   {
-    id: 'c1-kim-cuong',
+    id: 'c1-tong-4-1',
     order: 4,
+    level: 1,
+    levelName: 'Cơ bản',
+    points: 2.0,
+    fileName: 'bai4_1_tong.py',
+    title: 'Tính 4 biểu thức s1, s2, s3, s4 bằng hàm',
+    source: 'Tuần 4 · Ôn tập lần 1 · Bài 4-1',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập n: ")</code> và <code>input("Nhập x: ")</code> rõ ràng, in 4 dòng kết quả làm tròn 4 chữ số thập phân.',
+    description: `
+      <p>Nhập số nguyên dương <code>n</code> và số thực <code>x</code>. Tính và in ra 4 dòng (làm tròn <strong>4 chữ số thập phân</strong>):</p>
+      <ul>
+        <li><code>s1 = sum(x^i / (i*(i+1)))</code> với <code>i = 1..n</code></li>
+        <li><code>s2 = 1 + sum(1 / i!)</code> với <code>i = 1..n</code></li>
+        <li><code>s3 = x + x^3 + x^5 + ... + x^(2n+1)</code></li>
+        <li><code>s4 = s1 + 2*s2 + 3*s3</code></li>
+      </ul>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Tách hàm):</strong> Viết 3 hàm riêng <code>tinh_s1(n, x)</code>, <code>tinh_s2(n)</code>, <code>tinh_s3(n, x)</code> giúp code dễ đọc và dễ kiểm tra từng ý khi thi.',
+      '<strong>Bước 2 (Công thức):</strong> Dùng <code>math.factorial(i)</code> cho <code>s2</code> và <code>range(n + 1)</code> với <code>x ** (2*i + 1)</code> cho <code>s3</code>.',
+      '<strong>Bước 3 (Kết hợp):</strong> Tính <code>s4 = s1 + 2*s2 + 3*s3</code> rồi in định dạng <code>:.4f</code>.'
+    ],
+    hint: 'Trong <code>s3</code>, số hạng chạy từ <code>i = 0</code> (<code>x^1</code>) đến <code>i = n</code> (<code>x^(2n+1)</code>).',
+    starter: `import math
+
+def tinh_s1(n, x):
+    return sum((x ** i) / (i * (i + 1)) for i in range(1, n + 1))
+
+def tinh_s2(n):
+    # TODO
+    return 1.0
+
+def tinh_s3(n, x):
+    # TODO
+    return 0.0
+
+n = int(input("Nhập số nguyên dương n: "))
+x = float(input("Nhập số thực x: "))
+# TODO: Tính và in s1, s2, s3, s4
+`,
+    solution: `import math
+
+def tinh_s1(n, x):
+    return sum((x ** i) / (i * (i + 1)) for i in range(1, n + 1))
+
+def tinh_s2(n):
+    return 1.0 + sum(1.0 / math.factorial(i) for i in range(1, n + 1))
+
+def tinh_s3(n, x):
+    return sum(x ** (2 * i + 1) for i in range(n + 1))
+
+n = int(input("Nhập số nguyên dương n: "))
+x = float(input("Nhập số thực x: "))
+s1 = tinh_s1(n, x)
+s2 = tinh_s2(n)
+s3 = tinh_s3(n, x)
+s4 = s1 + 2 * s2 + 3 * s3
+
+print(f"s1 = {s1:.4f}")
+print(f"s2 = {s2:.4f}")
+print(f"s3 = {s3:.4f}")
+print(f"s4 = {s4:.4f}")
+`,
+    requireInputPrompt: true,
+    matchMode: 'contains_numbers',
+    tests: [
+      {
+        name: 'Test n=2, x=1.0',
+        stdin: '2\n1.0\n',
+        expected: '0.6667\n2.5000\n3.0000\n14.6667'
+      },
+      {
+        name: 'Test n=3, x=2.0',
+        stdin: '3\n2.0\n',
+        expected: '2.3333\n2.6667\n170.0000\n517.6667'
+      }
+    ]
+  },
+  {
+    id: 'c1-armstrong-5',
+    order: 5,
+    level: 1,
+    levelName: 'Cơ bản',
+    points: 1.5,
+    fileName: 'bai4_3_armstrong.py',
+    title: 'Tìm số đặc biệt lũy thừa 5 (abcde)',
+    source: 'Tuần 4 · Ôn tập lần 1 · Bài 4-3',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập giới hạn trái L: ")</code> và <code>input("Nhập giới hạn phải R: ")</code> rõ ràng.',
+    description: `
+      <p>Một số nguyên dương 5 chữ số <code>abcde</code> gọi là đặc biệt nếu tổng lũy thừa 5 của các chữ số bằng chính nó (VD: <code>92727 = 9⁵ + 2⁵ + 7⁵ + 2⁵ + 7⁵</code>).</p>
+      <p>Nhập 2 số nguyên <code>L, R</code> (10000 ≤ L ≤ R ≤ 99999). In ra tất cả các số đặc biệt trong đoạn <code>[L, R]</code> cách nhau 1 dấu cách; nếu không có in <code>Khong co</code>.</p>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Tách chữ số):</strong> Chuyển số <code>x</code> sang chuỗi <code>str(x)</code> rồi tính <code>sum(int(c) ** 5 for c in str(x))</code>.',
+      '<strong>Bước 2 (Duyệt đoạn):</strong> Duyệt <code>for x in range(L, R + 1):</code> và gom các số thỏa mãn vào list <code>kq</code>.',
+      '<strong>Bước 3 (In kết quả):</strong> Nếu <code>kq</code> rỗng in <code>Khong co</code>, ngược lại in <code>" ".join(map(str, kq))</code>.'
+    ],
+    hint: 'Trong Python, <code>sum(int(c) ** 5 for c in str(x)) == x</code> kiểm tra cực gọn và chính xác.',
+    starter: `L = int(input("Nhập giới hạn trái L: "))
+R = int(input("Nhập giới hạn phải R: "))
+
+kq = []
+# TODO: Tìm các số đặc biệt trong đoạn [L, R]
+`,
+    solution: `L = int(input("Nhập giới hạn trái L: "))
+R = int(input("Nhập giới hạn phải R: "))
+
+kq = [str(x) for x in range(L, R + 1) if sum(int(c) ** 5 for c in str(x)) == x]
+print(" ".join(kq) if kq else "Khong co")
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_tokens',
+    tests: [
+      {
+        name: 'Test toàn bộ 5 chữ số',
+        stdin: '10000\n99999\n',
+        expected: '54748 92727 93084'
+      },
+      {
+        name: 'Test không có kết quả',
+        stdin: '10000\n20000\n',
+        expected: 'Khong co'
+      }
+    ]
+  },
+  {
+    id: 'c1-kim-cuong',
+    order: 6,
     level: 1,
     levelName: 'Cơ bản',
     points: 2.5,
@@ -247,7 +376,7 @@ for k in list(range(1, mid + 1)) + list(range(mid - 1, 0, -1)):
   },
   {
     id: 'c1-tam-giac-file',
-    order: 5,
+    order: 7,
     level: 1,
     levelName: 'Cơ bản',
     points: 1.5,
@@ -300,7 +429,7 @@ print(f"Đã ghi tam giác cao {n} dòng vào tamgiac.out!")
   },
   {
     id: 'c1-ham-kiem-tra-so',
-    order: 6,
+    order: 8,
     level: 1,
     levelName: 'Cơ bản',
     points: 2.0,
@@ -394,7 +523,7 @@ print(f"Doi xung: {'CO' if la_doi_xung(m) else 'KHONG'}")
   },
   {
     id: 'c2-hon-dao-kho-bau',
-    order: 7,
+    order: 9,
     level: 2,
     levelName: 'List & File',
     points: 2.5,
@@ -465,7 +594,7 @@ print(best)
   },
   {
     id: 'c2-magic-file',
-    order: 8,
+    order: 10,
     level: 2,
     levelName: 'List & File',
     points: 2.0,
@@ -551,7 +680,7 @@ print(f"Đã ghi kết quả ({cp} số chính phương, {nt} số nguyên tố)
   },
   {
     id: 'c2-xoa-0-sap-xep',
-    order: 9,
+    order: 11,
     level: 2,
     levelName: 'List & File',
     points: 2.0,
@@ -612,7 +741,7 @@ print(" ".join(map(str, am)))
   },
   {
     id: 'c2-hai-nam-rung',
-    order: 10,
+    order: 12,
     level: 2,
     levelName: 'List & File',
     points: 2.0,
@@ -671,7 +800,7 @@ print(fmt(sap_xep))
   },
   {
     id: 'c2-so-nguyen-ki-bi',
-    order: 11,
+    order: 13,
     level: 2,
     levelName: 'List & File',
     points: 2.5,
@@ -756,8 +885,180 @@ print("Đã ghi xong SONGUYEN.OUT!")
     ]
   },
   {
+    id: 'c2-billiard-file',
+    order: 14,
+    level: 2,
+    levelName: 'List & File',
+    points: 2.5,
+    fileName: 'billiard.py',
+    title: 'Chênh lệch Elo cơ thủ (file)',
+    source: 'Tuần 7 · Luyện tập File · Bài 4',
+    ioType: 'file',
+    inputFile: 'billiard.inp',
+    outputFile: 'billiard.out',
+    uxNote: 'Đọc file <code>billiard.inp</code>, ghi kết quả vào <code>billiard.out</code> và in thông báo hoàn tất ra màn hình.',
+    description: `
+      <p>File <code>billiard.inp</code> gồm dòng 1 là số cơ thủ <code>n</code>. Tiếp theo là <code>2*n</code> dòng, mỗi cơ thủ gồm: dòng tên và dòng gồm <code>elo_2023 elo_2024</code>.</p>
+      <p>Tính độ chênh lệch <code>diff = |elo_2023 - elo_2024|</code>. Ghi ra <code>billiard.out</code>:</p>
+      <ol>
+        <li>Tên các cơ thủ có độ chênh lệch <strong>lớn nhất</strong> (mỗi người 1 dòng)</li>
+        <li>Các cặp cơ thủ có cùng độ chênh lệch: <code>&lt;Tên1&gt; - &lt;Tên2&gt;</code> (nếu không có ghi <code>Khong co cap nao</code>)</li>
+      </ol>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Đọc dữ liệu):</strong> Đọc toàn bộ dòng không rỗng từ <code>billiard.inp</code>. Lấy <code>n = int(lines[0])</code> rồi lặp <code>i in range(n)</code> đọc cặp dòng <code>lines[1+2*i]</code> và <code>lines[2+2*i]</code>.',
+      '<strong>Bước 2 (Tìm max):</strong> Tìm <code>max_diff = max(p[1] for p in ds)</code> rồi xuất tên các cơ thủ đạt <code>max_diff</code>.',
+      '<strong>Bước 3 (Tìm cặp bằng nhau):</strong> Hai vòng lặp <code>for i in range(n): for j in range(i + 1, n):</code> để tránh trùng cặp và tự ghép chính mình.'
+    ],
+    hint: 'Đây chính là dạng tiền thân trực tiếp của bài <strong>Tổng kết Marathon</strong> trong đề thi giữa kì!',
+    starter: `with open("billiard.inp", "r", encoding="utf-8") as f:
+    lines = [line.strip() for line in f if line.strip()]
+
+n = int(lines[0])
+ds = []
+# TODO: Đọc n cơ thủ, tính diff và ghi billiard.out
+
+print("Đã ghi kết quả vào billiard.out!")
+`,
+    solution: `with open("billiard.inp", "r", encoding="utf-8") as f:
+    lines = [line.strip() for line in f if line.strip()]
+
+n = int(lines[0])
+ds = []
+for i in range(n):
+    ten = lines[1 + 2 * i]
+    e23, e24 = map(int, lines[2 + 2 * i].split())
+    ds.append((ten, abs(e23 - e24)))
+
+max_d = max(d for _, d in ds)
+out = [ten for ten, d in ds if d == max_d]
+
+pairs = []
+for i in range(n):
+    for j in range(i + 1, n):
+        if ds[i][1] == ds[j][1]:
+            pairs.append(f"{ds[i][0]} - {ds[j][0]}")
+
+out.extend(pairs if pairs else ["Khong co cap nao"])
+with open("billiard.out", "w", encoding="utf-8") as f:
+    f.write("\\n".join(out) + "\\n")
+
+print("Đã ghi xong billiard.out!")
+`,
+    requireInputPrompt: false,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test 4 cơ thủ',
+        files: {
+          'billiard.inp': '4\nTran Quyet Chien\n350 380\nBao Phuong Vinh\n300 320\nDick Jaspers\n400 370\nMarco Zanetti\n340 355\n'
+        },
+        expected: 'Tran Quyet Chien\nDick Jaspers\nTran Quyet Chien - Dick Jaspers'
+      },
+      {
+        name: 'Test không có cặp bằng nhau',
+        files: {
+          'billiard.inp': '3\nAn\n100 110\nBinh\n200 225\nCuong\n150 155\n'
+        },
+        expected: 'Binh\nKhong co cap nao'
+      }
+    ]
+  },
+  {
+    id: 'c2-quan-ly-may-tinh',
+    order: 15,
+    level: 2,
+    levelName: 'List & File',
+    points: 2.5,
+    fileName: 'bai5_7_maytinh.py',
+    title: 'Nhân viên bán máy tính (Lọc & Cặp NT)',
+    source: 'Chương 5 (Lecture_05) · Bài 5-7',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập...")</code> rõ ràng khi nhập số nhân viên, họ tên và số máy tính bán được.',
+    description: `
+      <p>Nhập <code>N</code> nhân viên, mỗi nhân viên gồm 2 dòng: Họ tên và Số máy tính bán được.</p>
+      <p>In ra kết quả:</p>
+      <ol>
+        <li>Những nhân viên bán được <strong>nhiều hơn</strong> mức trung bình (<code>&lt;Họ tên&gt; - &lt;SL&gt;</code>)</li>
+        <li>Trong số những người ở câu 1, liệt kê người có tên (từ cuối) là <code>Trung</code> hoặc <code>Hanh</code> (<code>&lt;Họ tên&gt; - &lt;SL&gt;</code>; nếu không có in <code>Khong co</code>)</li>
+        <li>Tổng lớn nhất là <strong>số nguyên tố</strong> của một cặp 2 nhân viên khác nhau (nếu không có cặp nào in <code>-1</code>)</li>
+      </ol>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Tính trung bình):</strong> Lưu mỗi nhân viên là tuple <code>(ten, sl)</code>. Tính <code>tb = sum(sl for _, sl in ds) / n</code>.',
+      '<strong>Bước 2 (Lọc từ cuối):</strong> Kiểm tra <code>ten.split()[-1].lower() in ("trung", "hanh")</code>.',
+      '<strong>Bước 3 (Cặp tổng NT lớn nhất):</strong> Duyệt 2 vòng <code>i &lt; j</code>, nếu <code>la_nguyen_to(ds[i][1] + ds[j][1])</code> thì cập nhật <code>max_nt</code>.'
+    ],
+    hint: 'Gom thành 1 bài tổng hợp List + String + Số học cực sát dạng đề thi giữa kì và cuối kì!',
+    starter: `import math
+
+def la_nt(x):
+    if x < 2:
+        return False
+    for i in range(2, math.isqrt(x) + 1):
+        if x % i == 0:
+            return False
+    return True
+
+n = int(input("Nhập số lượng nhân viên N: "))
+ds = []
+for i in range(n):
+    ten = input(f"Nhập họ tên nhân viên {i + 1}: ").strip()
+    sl = int(input(f"Nhập số máy tính bán được: "))
+    ds.append((ten, sl))
+
+# TODO: Xử lý 3 yêu cầu của đề bài
+`,
+    solution: `import math
+
+def la_nt(x):
+    if x < 2:
+        return False
+    for i in range(2, math.isqrt(x) + 1):
+        if x % i == 0:
+            return False
+    return True
+
+n = int(input("Nhập số lượng nhân viên N: "))
+ds = []
+for i in range(n):
+    ten = input(f"Nhập họ tên nhân viên {i + 1}: ").strip()
+    sl = int(input(f"Nhập số máy tính bán được: "))
+    ds.append((ten, sl))
+
+tb = sum(sl for _, sl in ds) / n
+tren_tb = [(t, s) for t, s in ds if s > tb]
+for t, s in tren_tb:
+    print(f"{t} - {s}")
+
+thuong = [(t, s) for t, s in tren_tb if t.split()[-1].lower() in ("trung", "hanh")]
+if thuong:
+    for t, s in thuong:
+        print(f"{t} - {s}")
+else:
+    print("Khong co")
+
+max_nt = -1
+for i in range(n):
+    for j in range(i + 1, n):
+        tong = ds[i][1] + ds[j][1]
+        if la_nt(tong) and tong > max_nt:
+            max_nt = tong
+print(max_nt)
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test 4 nhân viên',
+        stdin: '4\nNguyen Van Trung\n10\nLe Thi Hanh\n8\nPham An\n3\nDo Binh\n5\n',
+        expected: 'Nguyen Van Trung - 10\nLe Thi Hanh - 8\nNguyen Van Trung - 10\nLe Thi Hanh - 8\n13'
+      }
+    ]
+  },
+  {
     id: 'c2-numbers-coprime',
-    order: 12,
+    order: 16,
     level: 2,
     levelName: 'List & File',
     points: 2.5,
@@ -855,7 +1156,7 @@ print("Đã ghi xong numbers.out!")
   },
   {
     id: 'c3-ma-hoa-ky-tu',
-    order: 13,
+    order: 17,
     level: 3,
     levelName: 'Dict & Xâu',
     points: 2.0,
@@ -926,7 +1227,7 @@ print(f"Xong! Thường={thuong}, Hoa={hoa}, Số={so}, Đặc biệt={dac_biet}
   },
   {
     id: 'c3-seagames-dict',
-    order: 14,
+    order: 18,
     level: 3,
     levelName: 'Dict & Xâu',
     points: 2.5,
@@ -1001,7 +1302,7 @@ print("Đã ghi xong seagames.out!")
   },
   {
     id: 'c3-cua-hang-sach',
-    order: 15,
+    order: 19,
     level: 3,
     levelName: 'Dict & Xâu',
     points: 2.0,
@@ -1080,7 +1381,7 @@ print(tong.get(ten_tim, 0))
   },
   {
     id: 'c3-kiem-tra-mat-khau',
-    order: 16,
+    order: 20,
     level: 3,
     levelName: 'Dict & Xâu',
     points: 2.0,
@@ -1155,8 +1456,85 @@ print(max(primes) if primes else -1)
     ]
   },
   {
+    id: 'c3-thiet-bi-dien-tu',
+    order: 21,
+    level: 3,
+    levelName: 'Dict & Xâu',
+    points: 2.0,
+    fileName: 'bai7_2_thietbi.py',
+    title: 'Quản lý cửa hàng thiết bị điện tử',
+    source: 'Tuần 7 · Bài tập tổng hợp · Bài 7-2',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập...")</code> rõ ràng khi nhập số thiết bị, tên, giá và số thiết bị bổ sung <code>k</code>.',
+    description: `
+      <p>Quản lý thiết bị gồm Tên và Giá bán. Nhập <code>n</code> thiết bị (mỗi thiết bị 2 dòng: tên, giá), sau đó nhập <code>k</code> thiết bị bổ sung (mỗi thiết bị 2 dòng: tên, giá).</p>
+      <p>Sau khi bổ sung đầy đủ <code>n + k</code> thiết bị, hãy in ra:</p>
+      <ol>
+        <li>Số lượng thiết bị có giá bán <strong>&gt; 50</strong></li>
+        <li>Tên các thiết bị trong danh sách có chứa cụm <code>"thong minh"</code> (không phân biệt hoa/thường), mỗi tên 1 dòng. Nếu không có in <code>Khong co</code>.</li>
+      </ol>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Lưu trữ):</strong> Dùng list các dict hoặc tuple <code>(ten, gia)</code> (cũng có thể dùng dict <code>tb[ten] = gia</code>).',
+      '<strong>Bước 2 (Đếm điều kiện giá):</strong> <code>sum(1 for _, gia in ds if gia &gt; 50)</code>.',
+      '<strong>Bước 3 (Tìm kiếm chuỗi không phân biệt hoa thường):</strong> Kiểm tra <code>"thong minh" in ten.lower()</code>.'
+    ],
+    hint: 'Luôn dùng <code>.lower()</code> ở cả 2 vế khi tìm kiếm từ khóa con trong xâu.',
+    starter: `ds = []
+n = int(input("Nhập số lượng thiết bị ban đầu n: "))
+for i in range(n):
+    ten = input(f"Nhập tên thiết bị {i + 1}: ").strip()
+    gia = float(input("Nhập giá bán: "))
+    ds.append((ten, gia))
+
+k = int(input("Nhập số lượng thiết bị bổ sung k: "))
+for i in range(k):
+    ten = input(f"Nhập tên thiết bị bổ sung {i + 1}: ").strip()
+    gia = float(input("Nhập giá bán: "))
+    ds.append((ten, gia))
+
+# TODO: In số lượng giá > 50 và các thiết bị chứa "thong minh"
+`,
+    solution: `ds = []
+n = int(input("Nhập số lượng thiết bị ban đầu n: "))
+for i in range(n):
+    ten = input(f"Nhập tên thiết bị {i + 1}: ").strip()
+    gia = float(input("Nhập giá bán: "))
+    ds.append((ten, gia))
+
+k = int(input("Nhập số lượng thiết bị bổ sung k: "))
+for i in range(k):
+    ten = input(f"Nhập tên thiết bị bổ sung {i + 1}: ").strip()
+    gia = float(input("Nhập giá bán: "))
+    ds.append((ten, gia))
+
+cnt = sum(1 for _, gia in ds if gia > 50)
+print(cnt)
+tm = [ten for ten, _ in ds if "thong minh" in ten.lower()]
+if tm:
+    for ten in tm:
+        print(ten)
+else:
+    print("Khong co")
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test có thiết bị thông minh',
+        stdin: '2\nDong ho thong minh\n60\nChuot khong day\n20\n2\nDen Thong Minh\n55\nBan phim\n40\n',
+        expected: '2\nDong ho thong minh\nDen Thong Minh'
+      },
+      {
+        name: 'Test không có thiết bị thông minh',
+        stdin: '2\nTai nghe\n30\nMan hinh\n100\n0\n',
+        expected: '1\nKhong co'
+      }
+    ]
+  },
+  {
     id: 'c3-tong-ket-marathon',
-    order: 17,
+    order: 22,
     level: 3,
     levelName: 'Dict & Xâu',
     points: 3.0,
@@ -1247,7 +1625,7 @@ print("Đã ghi xong MARATHON.OUT!")
   },
   {
     id: 'c4-tai-khoan-ngan-hang',
-    order: 18,
+    order: 23,
     level: 4,
     levelName: 'OOP',
     points: 2.5,
@@ -1346,7 +1724,7 @@ print(f"So du lon nhat: {tk_max.ten} | {tk_max.so_du}")
   },
   {
     id: 'c4-lop-time',
-    order: 19,
+    order: 24,
     level: 4,
     levelName: 'OOP',
     points: 2.0,
@@ -1437,7 +1815,7 @@ print(t.inThoiGian())
   },
   {
     id: 'c4-dau-truong-huyen-thoai',
-    order: 20,
+    order: 25,
     level: 4,
     levelName: 'OOP',
     points: 2.5,
@@ -1536,7 +1914,7 @@ print(f"Nguoi chien thang: {thang.ten} (con {thang.mau} HP)")
   },
   {
     id: 'c4-point-circle',
-    order: 21,
+    order: 26,
     level: 4,
     levelName: 'OOP',
     points: 2.5,
@@ -1654,8 +2032,200 @@ print(f"Tong chu vi: {sum(c.chu_vi() for c in ds):.2f}")
     ]
   },
   {
+    id: 'c4-student-ke-thua',
+    order: 27,
+    level: 4,
+    levelName: 'OOP',
+    points: 2.5,
+    fileName: 'bt10_2_student.py',
+    title: 'OOP Kế thừa: Person → Student',
+    source: 'Chương 10 (Lecture10) · BT 10-2',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập...")</code> rõ ràng cho thông tin sinh viên và điểm giữa kì / cuối kì.',
+    description: `
+      <p>Xây dựng lớp <code>Person(cccd, ho_ten)</code> và lớp <code>Student(Person)</code> thêm thuộc tính <code>ma_sv</code>, <code>diem_gk</code>, <code>diem_ck</code>.</p>
+      <p>Phương thức <code>diem_tb()</code> tính theo công thức cuối kì hệ số 2: <code>(diem_gk + 2 * diem_ck) / 3</code>.</p>
+      <p>Nhập <strong>3 sinh viên</strong> (mỗi SV 5 dòng: CCCD, họ tên, mã SV, điểm GK, điểm CK). In danh sách sắp xếp <strong>giảm dần</strong> theo điểm TB dạng: <code>&lt;Mã SV&gt; | &lt;Họ tên&gt; | &lt;ĐTB làm tròn 2 chữ số&gt;</code>.</p>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Kế thừa):</strong> Trong <code>Student.__init__</code> gọi <code>super().__init__(cccd, ho_ten)</code>.',
+      '<strong>Bước 2 (Tính ĐTB):</strong> Viết phương thức <code>diem_tb(self)</code> trả về <code>(self.diem_gk + 2 * self.diem_ck) / 3</code>.',
+      '<strong>Bước 3 (Sắp xếp):</strong> <code>sorted(ds, key=lambda s: -s.diem_tb())</code> để xếp từ cao xuống thấp.'
+    ],
+    hint: 'Khi thi gặp bài kế thừa, luôn viết <code>__str__</code> để vòng lặp in kết quả sạch sẽ chỉ với <code>print(sv)</code>.',
+    starter: `class Person:
+    def __init__(self, cccd, ho_ten):
+        self.cccd = cccd
+        self.ho_ten = ho_ten
+
+class Student(Person):
+    def __init__(self, cccd, ho_ten, ma_sv, diem_gk, diem_ck):
+        super().__init__(cccd, ho_ten)
+        self.ma_sv = ma_sv
+        self.diem_gk = diem_gk
+        self.diem_ck = diem_ck
+
+    def diem_tb(self):
+        # TODO
+        return 0.0
+
+ds = []
+for i in range(3):
+    cccd = input(f"Nhập CCCD SV {i + 1}: ").strip()
+    ho_ten = input("Nhập họ tên: ").strip()
+    ma_sv = input("Nhập mã SV: ").strip()
+    gk = float(input("Nhập điểm giữa kì: "))
+    ck = float(input("Nhập điểm cuối kì: "))
+    ds.append(Student(cccd, ho_ten, ma_sv, gk, ck))
+
+# TODO: Sắp xếp giảm dần theo điểm TB và in ra màn hình
+`,
+    solution: `class Person:
+    def __init__(self, cccd, ho_ten):
+        self.cccd = cccd
+        self.ho_ten = ho_ten
+
+class Student(Person):
+    def __init__(self, cccd, ho_ten, ma_sv, diem_gk, diem_ck):
+        super().__init__(cccd, ho_ten)
+        self.ma_sv = ma_sv
+        self.diem_gk = diem_gk
+        self.diem_ck = diem_ck
+
+    def diem_tb(self):
+        return (self.diem_gk + 2 * self.diem_ck) / 3
+
+    def __str__(self):
+        return f"{self.ma_sv} | {self.ho_ten} | {self.diem_tb():.2f}"
+
+ds = []
+for i in range(3):
+    cccd = input(f"Nhập CCCD SV {i + 1}: ").strip()
+    ho_ten = input("Nhập họ tên: ").strip()
+    ma_sv = input("Nhập mã SV: ").strip()
+    gk = float(input("Nhập điểm giữa kì: "))
+    ck = float(input("Nhập điểm cuối kì: "))
+    ds.append(Student(cccd, ho_ten, ma_sv, gk, ck))
+
+for sv in sorted(ds, key=lambda s: -s.diem_tb()):
+    print(sv)
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test 3 sinh viên',
+        stdin: '001\nAn\nSV01\n7\n8\n002\nBinh\nSV02\n9\n9\n003\nChi\nSV03\n6\n7.5\n',
+        expected: 'SV02 | Binh | 9.00\nSV01 | An | 7.67\nSV03 | Chi | 7.00'
+      }
+    ]
+  },
+  {
+    id: 'c4-phan-so-oop',
+    order: 28,
+    level: 4,
+    levelName: 'OOP',
+    points: 2.5,
+    fileName: 'bt10_3_phanso.py',
+    title: 'OOP Nạp chồng toán tử: Phân số',
+    source: 'Chương 10 (Lecture10) · BT 10-3',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập tử và mẫu phân số ...")</code> rõ ràng cho 3 phân số <code>p1, p2, p3</code>.',
+    description: `
+      <p>Xây dựng lớp <code>PhanSo(tu, mau)</code> tự động rút gọn bằng <code>math.gcd</code> (mẫu luôn dương) và nạp chồng các toán tử <code>+</code>, <code>-</code>, <code>*</code>, <code>&lt;</code>, <code>__str__</code> (dạng <code>tu/mau</code>).</p>
+      <p>Nhập 3 phân số <code>p1, p2, p3</code> (mỗi dòng <code>tu mau</code>). In ra 3 dòng:</p>
+      <ol>
+        <li><code>p1 + p2</code></li>
+        <li><code>p1 - p3</code></li>
+        <li>3 phân số sắp xếp <strong>tăng dần</strong> cách nhau 1 dấu cách</li>
+      </ol>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Rút gọn):</strong> Trong <code>__init__</code>, nếu <code>mau &lt; 0</code> đổi dấu cả tử và mẫu, rồi chia cả hai cho <code>math.gcd(abs(tu), mau)</code>.',
+      '<strong>Bước 2 (Nạp chồng toán tử):</strong> <code>__add__</code> trả về <code>PhanSo(self.tu * o.mau + o.tu * self.mau, self.mau * o.mau)</code>.',
+      '<strong>Bước 3 (So sánh để sắp xếp):</strong> <code>__lt__</code> dùng nhân chéo <code>self.tu * o.mau &lt; o.tu * self.mau</code> — chính xác tuyệt đối, không sai số số thực!'
+    ],
+    hint: 'Nhờ nạp chồng <code>__lt__</code>, bạn có thể gọi trực tiếp <code>sorted([p1, p2, p3])</code> cực gọn!',
+    starter: `import math
+
+class PhanSo:
+    def __init__(self, tu, mau):
+        if mau < 0:
+            tu, mau = -tu, -mau
+        g = math.gcd(abs(tu), mau)
+        self.tu = tu // g
+        self.mau = mau // g
+
+    def __add__(self, o):
+        # TODO
+        return PhanSo(0, 1)
+
+    def __sub__(self, o):
+        # TODO
+        return PhanSo(0, 1)
+
+    def __lt__(self, o):
+        return self.tu * o.mau < o.tu * self.mau
+
+    def __str__(self):
+        return f"{self.tu}/{self.mau}"
+
+p1 = PhanSo(*map(int, input("Nhập tử mẫu p1: ").split()))
+p2 = PhanSo(*map(int, input("Nhập tử mẫu p2: ").split()))
+p3 = PhanSo(*map(int, input("Nhập tử mẫu p3: ").split()))
+
+print(p1 + p2)
+print(p1 - p3)
+print(" ".join(map(str, sorted([p1, p2, p3]))))
+`,
+    solution: `import math
+
+class PhanSo:
+    def __init__(self, tu, mau):
+        if mau < 0:
+            tu, mau = -tu, -mau
+        g = math.gcd(abs(tu), mau)
+        self.tu = tu // g
+        self.mau = mau // g
+
+    def __add__(self, o):
+        return PhanSo(self.tu * o.mau + o.tu * self.mau, self.mau * o.mau)
+
+    def __sub__(self, o):
+        return PhanSo(self.tu * o.mau - o.tu * self.mau, self.mau * o.mau)
+
+    def __lt__(self, o):
+        return self.tu * o.mau < o.tu * self.mau
+
+    def __str__(self):
+        return f"{self.tu}/{self.mau}"
+
+p1 = PhanSo(*map(int, input("Nhập tử mẫu p1: ").split()))
+p2 = PhanSo(*map(int, input("Nhập tử mẫu p2: ").split()))
+p3 = PhanSo(*map(int, input("Nhập tử mẫu p3: ").split()))
+
+print(p1 + p2)
+print(p1 - p3)
+print(" ".join(map(str, sorted([p1, p2, p3]))))
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test cộng trừ và sắp xếp 3 phân số',
+        stdin: '1 2\n1 3\n3 4\n',
+        expected: '5/6\n-1/4\n1/3 1/2 3/4'
+      },
+      {
+        name: 'Test phân số âm & rút gọn',
+        stdin: '2 4\n-1 2\n1 4\n',
+        expected: '0/1\n1/4\n-1/2 1/4 1/2'
+      }
+    ]
+  },
+  {
     id: 'c4-nguoi-xuat-sac',
-    order: 22,
+    order: 29,
     level: 4,
     levelName: 'OOP',
     points: 2.5,
@@ -1765,7 +2335,7 @@ else:
   },
   {
     id: 'c4-vehicle-sieu-xe',
-    order: 23,
+    order: 30,
     level: 4,
     levelName: 'OOP',
     points: 2.5,

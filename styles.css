@@ -38,7 +38,38 @@ body {
   line-height: 1.55;
 }
 
-code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .file-label {
+code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .editor-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tok-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+.tok-legend .leg::before {
+  content: '●';
+  margin-right: 3px;
+  font-size: 9px;
+}
+.leg.kw { color: #c084fc; }
+.leg.bi { color: #38bdf8; }
+.leg.str { color: #4ade80; }
+.leg.num { color: #fbbf24; }
+.leg.cmt { color: #7c8ea6; }
+
+@media (max-width: 1250px) {
+  .tok-legend { display: none; }
+}
+
+.file-label {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -612,6 +643,37 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .file-label
   flex-shrink: 0;
 }
 
+.editor-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tok-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+.tok-legend .leg::before {
+  content: '●';
+  margin-right: 3px;
+  font-size: 9px;
+}
+.leg.kw { color: #c084fc; }
+.leg.bi { color: #38bdf8; }
+.leg.str { color: #4ade80; }
+.leg.num { color: #fbbf24; }
+.leg.cmt { color: #7c8ea6; }
+
+@media (max-width: 1250px) {
+  .tok-legend { display: none; }
+}
+
 .file-label {
   font-size: 12.5px;
   color: #a5b4fc;
@@ -632,6 +694,61 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .file-label
   position: relative;
 }
 
+.code-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-code);
+}
+
+.code-highlight, #codeEditor {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 14px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  border: none;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.code-highlight {
+  pointer-events: none;
+  color: #f1f5f9;
+  background: transparent;
+  z-index: 1;
+}
+
+#codeEditor {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: #f8fafc;
+  z-index: 2;
+}
+
+#codeEditor::selection {
+  background: rgba(99, 102, 241, 0.35);
+}
+
+/* Thonny-inspired Python Syntax Colors */
+.tok-kw { color: #c084fc; font-weight: 600; }
+.tok-def { color: #fde047; font-weight: 600; }
+.tok-bi { color: #38bdf8; }
+.tok-str { color: #4ade80; }
+.tok-num { color: #fbbf24; }
+.tok-cmt { color: #7c8ea6; font-style: italic; }
+.tok-op { color: #f472b6; }
+.tok-punc { color: #94a3b8; }
+.tok-self { color: #fb923c; font-style: italic; }
+
 .line-numbers {
   width: 44px;
   padding: 14px 8px;
@@ -644,21 +761,6 @@ code, pre, textarea#codeEditor, textarea#customInput, .line-numbers, .file-label
   user-select: none;
   overflow: hidden;
   white-space: pre;
-}
-
-#codeEditor {
-  flex: 1;
-  background: var(--bg-code);
-  color: #f1f5f9;
-  border: none;
-  outline: none;
-  resize: none;
-  padding: 14px;
-  font-size: 13px;
-  line-height: 1.6;
-  tab-size: 4;
-  white-space: pre;
-  overflow: auto;
 }
 
 /* Console */

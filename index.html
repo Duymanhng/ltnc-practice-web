@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.1" />
+  <link rel="stylesheet" href="styles.css?v=2.2" />
 </head>
 <body>
   <header class="topbar">
@@ -90,7 +90,16 @@
       <!-- Editor & Grader Panel -->
       <section class="panel editor-panel">
         <div class="editor-toolbar">
-          <div class="file-label" id="fileLabel">bai1.py</div>
+          <div class="editor-toolbar-left">
+            <div class="file-label" id="fileLabel">bai1.py</div>
+            <div class="tok-legend" title="Bảng màu kiểu Thonny">
+              <span class="leg kw">Từ khóa</span>
+              <span class="leg bi">Hàm</span>
+              <span class="leg str">Chuỗi</span>
+              <span class="leg num">Số</span>
+              <span class="leg cmt">Ghi chú</span>
+            </div>
+          </div>
           <div class="toolbar-buttons">
             <button class="btn btn-ghost btn-sm" id="btnReset" title="Khôi phục code khởi đầu">Khôi phục mẫu</button>
             <button class="btn btn-secondary btn-sm" id="btnRun">▶ Chạy thử</button>
@@ -100,14 +109,17 @@
 
         <div class="editor-container">
           <div class="line-numbers" id="lineNumbers">1</div>
-          <textarea
-            id="codeEditor"
-            spellcheck="false"
-            autocapitalize="off"
-            autocomplete="off"
-            autocorrect="off"
-            placeholder="Viết code Python của bạn ở đây..."
-          ></textarea>
+          <div class="code-stage">
+            <pre class="code-highlight" id="codeHighlight" aria-hidden="true"></pre>
+            <textarea
+              id="codeEditor"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              autocorrect="off"
+              placeholder="Viết code Python của bạn ở đây..."
+            ></textarea>
+          </div>
         </div>
 
         <div class="console-section" id="consoleSection">
@@ -209,8 +221,8 @@
     </div>
   </div>
 
-  <script src="problems.js?v=2.1"></script>
-  <script src="grader.js?v=2.1"></script>
-  <script src="app.js?v=2.1"></script>
+  <script src="problems.js?v=2.2"></script>
+  <script src="grader.js?v=2.2"></script>
+  <script src="app.js?v=2.2"></script>
 </body>
 </html>

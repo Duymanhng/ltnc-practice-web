@@ -36,6 +36,7 @@ const el = {
   solutionCode: document.getElementById('solutionCode'),
   btnToggleSolution: document.getElementById('btnToggleSolution'),
   fileLabel: document.getElementById('fileLabel'),
+  codeHighlight: document.getElementById('codeHighlight'),
   codeEditor: document.getElementById('codeEditor'),
   lineNumbers: document.getElementById('lineNumbers'),
   btnReset: document.getElementById('btnReset'),
@@ -61,9 +62,82 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;');
 }
 
+const PY_KEYWORDS = new Set([
+  'False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await',
+  'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except',
+  'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is',
+  'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try',
+  'while', 'with', 'yield'
+]);
+
+const PY_BUILTINS = new Set([
+  'abs', 'all', 'any', 'bool', 'chr', 'dict', 'dir', 'divmod', 'enumerate',
+  'filter', 'float', 'format', 'frozenset', 'getattr', 'hasattr', 'hex',
+  'input', 'int', 'isinstance', 'issubclass', 'iter', 'len', 'list', 'map',
+  'max', 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print',
+  'range', 'repr', 'reversed', 'round', 'set', 'setattr', 'slice', 'sorted',
+  'str', 'sum', 'super', 'tuple', 'type', 'zip', 'math', 're', 'os', 'sys'
+]);
+
+const PY_TOKEN_RE = /(#[^\n]*)|([fFrRbBuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|(\b[A-Za-z_]\w*\b)|(==|!=|<=|>=|\/\/|\*\*|->|\+=|-=|\*=|\/=|%=|[+\-*/%=<>!&|^~])|([()\[\]{}:,.;@])/g;
+
+function highlightPython(code) {
+  let out = '';
+  let lastIdx = 0;
+  let expectDefName = false;
+  PY_TOKEN_RE.lastIndex = 0;
+
+  let m;
+  while ((m = PY_TOKEN_RE.exec(code)) !== null) {
+    if (m.index > lastIdx) {
+      out += escapeHtml(code.slice(lastIdx, m.index));
+    }
+    const tok = m[0];
+    if (m[1]) {
+      out += `<span class="tok-cmt">${escapeHtml(tok)}</span>`;
+    } else if (m[2]) {
+      out += `<span class="tok-str">${escapeHtml(tok)}</span>`;
+      expectDefName = false;
+    } else if (m[3]) {
+      out += `<span class="tok-num">${escapeHtml(tok)}</span>`;
+      expectDefName = false;
+    } else if (m[4]) {
+      if (expectDefName) {
+        out += `<span class="tok-def">${escapeHtml(tok)}</span>`;
+        expectDefName = false;
+      } else if (PY_KEYWORDS.has(tok)) {
+        out += `<span class="tok-kw">${escapeHtml(tok)}</span>`;
+        expectDefName = (tok === 'def' || tok === 'class');
+      } else if (tok === 'self' || tok === 'cls') {
+        out += `<span class="tok-self">${escapeHtml(tok)}</span>`;
+      } else if (PY_BUILTINS.has(tok) || /^__.*__$/.test(tok)) {
+        out += `<span class="tok-bi">${escapeHtml(tok)}</span>`;
+      } else {
+        out += escapeHtml(tok);
+      }
+    } else if (m[5]) {
+      out += `<span class="tok-op">${escapeHtml(tok)}</span>`;
+      expectDefName = false;
+    } else if (m[6]) {
+      out += `<span class="tok-punc">${escapeHtml(tok)}</span>`;
+      if (tok !== ' ') expectDefName = false;
+    }
+    lastIdx = PY_TOKEN_RE.lastIndex;
+  }
+  if (lastIdx < code.length) {
+    out += escapeHtml(code.slice(lastIdx));
+  }
+  // Keep trailing newline height aligned with textarea
+  return out + (code.endsWith('\n') ? ' ' : '');
+}
+
 function updateLineNumbers() {
-  const lines = el.codeEditor.value.split('\n').length;
+  const code = el.codeEditor.value;
+  const lines = code.split('\n').length;
   el.lineNumbers.textContent = Array.from({ length: lines }, (_, i) => i + 1).join('\n');
+  el.codeHighlight.innerHTML = highlightPython(code);
+  el.codeHighlight.scrollTop = el.codeEditor.scrollTop;
+  el.codeHighlight.scrollLeft = el.codeEditor.scrollLeft;
 }
 
 function updateProgress() {
@@ -120,7 +194,7 @@ function selectProblem(id) {
       </ol>`;
   el.problemWalkthrough.innerHTML = stepsHtml;
   el.problemHint.innerHTML = `<strong>Gợi ý nhanh:</strong> ${p.hint}`;
-  el.solutionCode.textContent = p.solution;
+  el.solutionCode.innerHTML = highlightPython(p.solution);
   el.solutionCode.classList.add('hidden');
   el.btnToggleSolution.textContent = 'Hiện code mẫu tham khảo';
   el.fileLabel.textContent = p.fileName;
@@ -343,6 +417,8 @@ el.codeEditor.addEventListener('input', () => {
 
 el.codeEditor.addEventListener('scroll', () => {
   el.lineNumbers.scrollTop = el.codeEditor.scrollTop;
+  el.codeHighlight.scrollTop = el.codeEditor.scrollTop;
+  el.codeHighlight.scrollLeft = el.codeEditor.scrollLeft;
 });
 
 el.codeEditor.addEventListener('keydown', (e) => {

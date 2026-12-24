@@ -1,14 +1,24 @@
 const STORAGE_KEY_CODE = 'ltnc_comp294_code_v1';
 const STORAGE_KEY_STATUS = 'ltnc_comp294_status_v1';
+const STORAGE_KEY_UI = 'ltnc_comp294_ui_v1';
+
+const savedUi = JSON.parse(localStorage.getItem(STORAGE_KEY_UI) || '{}');
 
 let state = {
   filter: 'all',
   currentId: PROBLEMS[0].id,
   savedCode: JSON.parse(localStorage.getItem(STORAGE_KEY_CODE) || '{}'),
-  status: JSON.parse(localStorage.getItem(STORAGE_KEY_STATUS) || '{}')
+  status: JSON.parse(localStorage.getItem(STORAGE_KEY_STATUS) || '{}'),
+  sidebarCollapsed: Boolean(savedUi.sidebarCollapsed),
+  consoleCollapsed: Boolean(savedUi.consoleCollapsed)
 };
 
 const el = {
+  appLayout: document.getElementById('appLayout'),
+  btnToggleSidebar: document.getElementById('btnToggleSidebar'),
+  btnCollapseSidebar: document.getElementById('btnCollapseSidebar'),
+  consoleSection: document.getElementById('consoleSection'),
+  btnToggleConsole: document.getElementById('btnToggleConsole'),
   pyStatusDot: document.querySelector('#pyStatus .dot'),
   pyStatusText: document.getElementById('pyStatusText'),
   progressText: document.getElementById('progressText'),
@@ -21,6 +31,7 @@ const el = {
   uxRequirement: document.getElementById('uxRequirement'),
   problemDesc: document.getElementById('problemDesc'),
   problemSamples: document.getElementById('problemSamples'),
+  problemWalkthrough: document.getElementById('problemWalkthrough'),
   problemHint: document.getElementById('problemHint'),
   solutionCode: document.getElementById('solutionCode'),
   btnToggleSolution: document.getElementById('btnToggleSolution'),
@@ -100,7 +111,15 @@ function selectProblem(id) {
   el.problemSource.textContent = p.source;
   el.uxRequirement.innerHTML = p.uxNote;
   el.problemDesc.innerHTML = p.description;
-  el.problemHint.innerHTML = `<strong>Gợi ý làm bài:</strong> ${p.hint}`;
+  const stepsHtml = Array.isArray(p.walkthrough) && p.walkthrough.length > 0
+    ? `<h4>Hướng giải quyết từng bước (tư duy như thầy hướng dẫn)</h4><ol>${p.walkthrough.map((s) => `<li>${s}</li>`).join('')}</ol>`
+    : `<h4>Hướng giải quyết từng bước</h4><ol>
+        <li><strong>Đọc & kiểm tra dữ liệu vào:</strong> Xác định đúng kiểu dữ liệu (${p.ioType === 'file' ? `đọc file <code>${p.inputFile}</code> bằng <code>with open(...)</code>` : 'dùng <code>input("Nhập...")</code> rõ nghĩa'}).</li>
+        <li><strong>Xử lý logic chính:</strong> Áp dụng cấu trúc cốt lõi của mức <strong>${p.levelName}</strong> (chi tiết trong gợi ý bên dưới).</li>
+        <li><strong>In / ghi kết quả đúng định dạng:</strong> Kiểm tra lại từng dòng, dấu cách, làm tròn số và ${p.ioType === 'file' ? `tên file <code>${p.outputFile}</code>` : 'nhãn hiển thị thân thiện'}.</li>
+      </ol>`;
+  el.problemWalkthrough.innerHTML = stepsHtml;
+  el.problemHint.innerHTML = `<strong>Gợi ý nhanh:</strong> ${p.hint}`;
   el.solutionCode.textContent = p.solution;
   el.solutionCode.classList.add('hidden');
   el.btnToggleSolution.textContent = 'Hiện code mẫu tham khảo';
@@ -157,6 +176,7 @@ function setStatusUI(type, text) {
 
 async function handleRun() {
   const p = currentProblem();
+  toggleConsole(true);
   switchTab('.ctab', '.console-body', 'run');
   el.btnRun.disabled = true;
   el.runOutput.textContent = 'Đang chạy Python...';
@@ -190,6 +210,7 @@ async function handleRun() {
 
 async function handleGrade() {
   const p = currentProblem();
+  toggleConsole(true);
   switchTab('.ctab', '.console-body', 'grade');
   el.btnGrade.disabled = true;
   el.gradeResult.innerHTML = '<div class="grade-empty">Đang chạy bộ chấm tự động trên Python 3...</div>';
@@ -259,7 +280,40 @@ async function handleGrade() {
   }
 }
 
+function applyLayoutState() {
+  el.appLayout.classList.toggle('sidebar-collapsed', state.sidebarCollapsed);
+  el.btnToggleSidebar.title = state.sidebarCollapsed
+    ? 'Mở danh sách bài (Ctrl+B)'
+    : 'Thu gọn danh sách bài (Ctrl+B)';
+  el.consoleSection.classList.toggle('collapsed', state.consoleCollapsed);
+  el.btnToggleConsole.textContent = state.consoleCollapsed ? '▴ Mở rộng' : '▾ Thu gọn';
+  localStorage.setItem(STORAGE_KEY_UI, JSON.stringify({
+    sidebarCollapsed: state.sidebarCollapsed,
+    consoleCollapsed: state.consoleCollapsed
+  }));
+}
+
+function toggleSidebar() {
+  state.sidebarCollapsed = !state.sidebarCollapsed;
+  applyLayoutState();
+}
+
+function toggleConsole(forceOpen = null) {
+  state.consoleCollapsed = forceOpen === true ? false : !state.consoleCollapsed;
+  applyLayoutState();
+}
+
 // Event Listeners
+el.btnToggleSidebar.addEventListener('click', toggleSidebar);
+el.btnCollapseSidebar.addEventListener('click', toggleSidebar);
+el.btnToggleConsole.addEventListener('click', () => toggleConsole());
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+    e.preventDefault();
+    toggleSidebar();
+  }
+});
+
 el.filterBar.addEventListener('click', (e) => {
   const chip = e.target.closest('.chip');
   if (!chip) return;
@@ -320,6 +374,7 @@ el.roadmapModal.addEventListener('click', (e) => {
 });
 
 // Boot
+applyLayoutState();
 updateProgress();
 selectProblem(state.currentId);
 PythonGrader.init(setStatusUI).catch(() => {});

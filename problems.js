@@ -66,8 +66,133 @@ print(f"Kết quả là: {s:.6f}")
     ]
   },
   {
-    id: 'c1-kim-cuong',
+    id: 'c1-heron-tam-giac',
     order: 2,
+    level: 1,
+    levelName: 'Cơ bản',
+    points: 1.5,
+    fileName: 'bai2_7_heron.py',
+    title: 'Tam giác Heron & bán kính R, r',
+    source: 'Chương 2 (Lecture02) · Bài 2-7',
+    ioType: 'stdio',
+    uxNote: 'Yêu cầu giao tiếp: Dùng <code>input("Nhập cạnh a: ")</code>, <code>b</code>, <code>c</code> rõ ràng và in 3 dòng kết quả làm tròn 4 chữ số thập phân.',
+    description: `
+      <p>Nhập vào 3 số thực dương <code>a, b, c</code> là độ dài 3 cạnh của một tam giác (giả sử luôn tạo thành tam giác hợp lệ).</p>
+      <p>Tính và in ra kết quả làm tròn đến <strong>4 chữ số thập phân</strong>:</p>
+      <ol>
+        <li>Diện tích tam giác <code>S</code> theo công thức Heron: <code>p = (a+b+c)/2</code>, <code>S = √(p(p-a)(p-b)(p-c))</code></li>
+        <li>Bán kính đường tròn ngoại tiếp <code>R = (a*b*c) / (4*S)</code></li>
+        <li>Bán kính đường tròn nội tiếp <code>r = S / p</code></li>
+      </ol>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Nhập liệu):</strong> Dùng <code>float(input("Nhập cạnh ...: "))</code> cho 3 cạnh <code>a, b, c</code>.',
+      '<strong>Bước 2 (Công thức):</strong> Tính nửa chu vi <code>p</code> trước, sau đó dùng <code>math.sqrt(...)</code> để tính <code>S</code>, rồi suy ra <code>R</code> và <code>r</code>.',
+      '<strong>Bước 3 (Xuất kết quả):</strong> Dùng f-string định dạng <code>:.4f</code> kèm nhãn rõ nghĩa cho từng đại lượng.'
+    ],
+    hint: 'Nhớ <code>import math</code> và dùng <code>math.sqrt(p * (p - a) * (p - b) * (p - c))</code>.',
+    starter: `import math
+
+a = float(input("Nhập cạnh a: "))
+b = float(input("Nhập cạnh b: "))
+c = float(input("Nhập cạnh c: "))
+
+# TODO: Tính p, S, R, r và in 3 dòng làm tròn 4 chữ số thập phân
+`,
+    solution: `import math
+
+a = float(input("Nhập cạnh a: "))
+b = float(input("Nhập cạnh b: "))
+c = float(input("Nhập cạnh c: "))
+
+p = (a + b + c) / 2
+s = math.sqrt(p * (p - a) * (p - b) * (p - c))
+R = (a * b * c) / (4 * s)
+r = s / p
+
+print(f"Dien tich S = {s:.4f}")
+print(f"Ban kinh ngoai tiep R = {R:.4f}")
+print(f"Ban kinh noi tiep r = {r:.4f}")
+`,
+    requireInputPrompt: true,
+    matchMode: 'contains_numbers',
+    tests: [
+      {
+        name: 'Tam giác vuông 3-4-5',
+        stdin: '3\n4\n5\n',
+        expected: '6.0000\n2.5000\n1.0000'
+      },
+      {
+        name: 'Tam giác 5-6-7',
+        stdin: '5\n6\n7\n',
+        expected: '14.6969\n3.5722\n1.6330'
+      }
+    ]
+  },
+  {
+    id: 'c1-tinh-tong-2-8',
+    order: 3,
+    level: 1,
+    levelName: 'Cơ bản',
+    points: 1.5,
+    fileName: 'vd2_8_tong.py',
+    title: 'Tính tổng chuỗi phân số s1, s2',
+    source: 'Chương 2 (Lecture02) · Ví dụ 2-8',
+    ioType: 'stdio',
+    uxNote: 'Yêu cầu giao tiếp: Dùng <code>input("Nhập số nguyên dương n: ")</code> và in 2 kết quả làm tròn 3 chữ số thập phân.',
+    description: `
+      <p>Nhập vào số nguyên dương <code>n</code>. Tính và in ra 2 tổng sau (làm tròn <strong>3 chữ số thập phân</strong>):</p>
+      <ul>
+        <li><code>s1 = 1/(1*2) + 1/(2*3) + ... + 1/(n*(n+1))</code></li>
+        <li><code>s2 = 1 + 1/(1+2) + 1/(1+2+3) + ... + 1/(1+2+...+n)</code></li>
+      </ul>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Biến tích lũy):</strong> Khởi tạo <code>s1 = 0.0</code>, <code>s2 = 0.0</code> và biến phụ <code>mau = 0</code> để cộng dồn mẫu số <code>1+2+...+i</code> (tránh phải viết 2 vòng lặp lồng nhau).',
+      '<strong>Bước 2 (Vòng lặp):</strong> Với <code>i</code> từ <code>1</code> đến <code>n</code>: cộng <code>1 / (i * (i + 1))</code> vào <code>s1</code>; cộng <code>i</code> vào <code>mau</code> rồi cộng <code>1 / mau</code> vào <code>s2</code>.',
+      '<strong>Bước 3 (Xuất):</strong> In <code>s1</code> và <code>s2</code> với định dạng <code>:.3f</code>.'
+    ],
+    hint: 'Mẹo hay: tổng <code>1+2+...+i</code> chính là biến <code>mau += i</code> sau mỗi bước lặp (hoặc <code>i*(i+1)//2</code>).',
+    starter: `n = int(input("Nhập số nguyên dương n: "))
+
+s1 = 0.0
+s2 = 0.0
+# TODO: Tính s1 và s2 bằng vòng lặp for
+
+print(f"s1 = {s1:.3f}")
+print(f"s2 = {s2:.3f}")
+`,
+    solution: `n = int(input("Nhập số nguyên dương n: "))
+
+s1 = 0.0
+s2 = 0.0
+mau = 0
+for i in range(1, n + 1):
+    s1 += 1 / (i * (i + 1))
+    mau += i
+    s2 += 1 / mau
+
+print(f"s1 = {s1:.3f}")
+print(f"s2 = {s2:.3f}")
+`,
+    requireInputPrompt: true,
+    matchMode: 'contains_numbers',
+    tests: [
+      {
+        name: 'Test n = 4',
+        stdin: '4\n',
+        expected: '0.800\n1.600'
+      },
+      {
+        name: 'Test n = 10',
+        stdin: '10\n',
+        expected: '0.909\n1.818'
+      }
+    ]
+  },
+  {
+    id: 'c1-kim-cuong',
+    order: 4,
     level: 1,
     levelName: 'Cơ bản',
     points: 2.5,
@@ -122,7 +247,7 @@ for k in list(range(1, mid + 1)) + list(range(mid - 1, 0, -1)):
   },
   {
     id: 'c1-tam-giac-file',
-    order: 3,
+    order: 5,
     level: 1,
     levelName: 'Cơ bản',
     points: 1.5,
@@ -175,7 +300,7 @@ print(f"Đã ghi tam giác cao {n} dòng vào tamgiac.out!")
   },
   {
     id: 'c1-ham-kiem-tra-so',
-    order: 4,
+    order: 6,
     level: 1,
     levelName: 'Cơ bản',
     points: 2.0,
@@ -269,7 +394,7 @@ print(f"Doi xung: {'CO' if la_doi_xung(m) else 'KHONG'}")
   },
   {
     id: 'c2-hon-dao-kho-bau',
-    order: 5,
+    order: 7,
     level: 2,
     levelName: 'List & File',
     points: 2.5,
@@ -340,7 +465,7 @@ print(best)
   },
   {
     id: 'c2-magic-file',
-    order: 6,
+    order: 8,
     level: 2,
     levelName: 'List & File',
     points: 2.0,
@@ -425,8 +550,128 @@ print(f"Đã ghi kết quả ({cp} số chính phương, {nt} số nguyên tố)
     ]
   },
   {
+    id: 'c2-xoa-0-sap-xep',
+    order: 9,
+    level: 2,
+    levelName: 'List & File',
+    points: 2.0,
+    fileName: 'bai5_4_list.py',
+    title: 'Xóa số 0, sắp xếp dương tăng / âm giảm',
+    source: 'Chương 5 (Lecture_05) · Bài 5-4',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập N: ")</code> và <code>input(f"Nhập phần tử thứ {i+1}: ")</code> thân thiện với người dùng.',
+    description: `
+      <p>Nhập số nguyên dương <code>N</code> (N &lt; 100) và <code>N</code> số nguyên từ bàn phím (mỗi số trên 1 dòng).</p>
+      <p>In ra 3 dòng kết quả:</p>
+      <ol>
+        <li>Danh sách vừa nhập (cách nhau 1 dấu cách)</li>
+        <li>Các số <strong>nguyên dương</strong> theo chiều không giảm (tăng dần)</li>
+        <li>Các số <strong>nguyên âm</strong> theo chiều không tăng (giảm dần)</li>
+      </ol>
+      <p><em>Lưu ý:</em> Các số <code>0</code> bị loại bỏ khỏi dòng 2 và dòng 3.</p>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Nhập mảng):</strong> Đọc <code>n</code>, dùng vòng lặp <code>for i in range(n):</code> để append từng phần tử vào list <code>a</code>.',
+      '<strong>Bước 2 (Lọc & sắp xếp):</strong> Tách <code>duong = sorted(x for x in a if x &gt; 0)</code> và <code>am = sorted((x for x in a if x &lt; 0), reverse=True)</code>.',
+      '<strong>Bước 3 (In 3 dòng):</strong> Dùng <code>" ".join(map(str, ...))</code> để in gọn, không dư dấu ngoặc vuông <code>[...]</code>.'
+    ],
+    hint: 'List comprehension + <code>sorted(..., reverse=True)</code> giúp giải bài này cực ngắn và sạch.',
+    starter: `n = int(input("Nhập số lượng phần tử N: "))
+a = []
+for i in range(n):
+    a.append(int(input(f"Nhập phần tử thứ {i + 1}: ")))
+
+# TODO: In 3 dòng: dãy gốc, dương tăng dần, âm giảm dần
+`,
+    solution: `n = int(input("Nhập số lượng phần tử N: "))
+a = []
+for i in range(n):
+    a.append(int(input(f"Nhập phần tử thứ {i + 1}: ")))
+
+duong = sorted(x for x in a if x > 0)
+am = sorted((x for x in a if x < 0), reverse=True)
+
+print(" ".join(map(str, a)))
+print(" ".join(map(str, duong)))
+print(" ".join(map(str, am)))
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_tokens',
+    tests: [
+      {
+        name: 'Test mẫu slide Lecture_05',
+        stdin: '7\n-2\n9\n0\n6\n-1\n-5\n12\n',
+        expected: '-2 9 0 6 -1 -5 12\n6 9 12\n-1 -2 -5'
+      },
+      {
+        name: 'Test khác',
+        stdin: '5\n0\n-3\n4\n-10\n1\n',
+        expected: '0 -3 4 -10 1\n1 4\n-3 -10'
+      }
+    ]
+  },
+  {
+    id: 'c2-hai-nam-rung',
+    order: 10,
+    level: 2,
+    levelName: 'List & File',
+    points: 2.0,
+    fileName: 'bai5_6_nam.py',
+    title: 'Hái nấm trong rừng (List cặp giá trị)',
+    source: 'Chương 5 (Lecture_05) · Bài 5-6',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("...")</code> rõ ràng khi nhập <code>n</code>, dãy dinh dưỡng và dãy độc tố.',
+    description: `
+      <p>Có <code>n</code> loại nấm, mỗi loại có mức dinh dưỡng <code>a[i]</code> và lượng độc tố <code>b[i]</code>. Dữ liệu vào gồm 3 dòng: <code>n</code>, dãy <code>a</code> và dãy <code>b</code>.</p>
+      <p>In ra 3 dòng kết quả dạng cặp <code>(a, b)</code> cách nhau 1 dấu cách:</p>
+      <ol>
+        <li>Các loại nấm ăn được (<code>a[i] &gt;= 2 * b[i]</code>)</li>
+        <li>Các loại nấm có lượng độc tố <code>b[i]</code> cao nhất</li>
+        <li>Tất cả các loại nấm sắp xếp theo chiều không giảm của mức dinh dưỡng <code>a[i]</code></li>
+      </ol>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Ghép cặp):</strong> Dùng <code>zip(a, b)</code> để tạo danh sách các tuple <code>nam = list(zip(a, b))</code>.',
+      '<strong>Bước 2 (Lọc điều kiện):</strong> Ăn được: <code>[p for p in nam if p[0] &gt;= 2 * p[1]]</code>. Độc tố max: tìm <code>max_doc = max(p[1] for p in nam)</code> rồi lọc.',
+      '<strong>Bước 3 (Sắp xếp):</strong> <code>sorted(nam, key=lambda p: p[0])</code> sẽ sắp xếp theo mức dinh dưỡng tăng dần mà không mất cặp <code>(a, b)</code>.'
+    ],
+    hint: 'Hàm định dạng nhanh 1 cặp: <code>f"({x}, {y})"</code> rồi nối bằng <code>" ".join(...)</code>.',
+    starter: `n = int(input("Nhập số loại nấm n: "))
+a = [int(x) for x in input("Nhập dãy mức dinh dưỡng: ").split()]
+b = [int(x) for x in input("Nhập dãy lượng độc tố: ").split()]
+
+nam = list(zip(a, b))
+# TODO: In 3 dòng theo định dạng (a, b)
+`,
+    solution: `n = int(input("Nhập số loại nấm n: "))
+a = [int(x) for x in input("Nhập dãy mức dinh dưỡng: ").split()]
+b = [int(x) for x in input("Nhập dãy lượng độc tố: ").split()]
+
+nam = list(zip(a, b))
+fmt = lambda lst: " ".join(f"({x}, {y})" for x, y in lst)
+
+an_duoc = [(x, y) for x, y in nam if x >= 2 * y]
+max_doc = max(y for _, y in nam)
+doc_nhat = [(x, y) for x, y in nam if y == max_doc]
+sap_xep = sorted(nam, key=lambda p: p[0])
+
+print(fmt(an_duoc))
+print(fmt(doc_nhat))
+print(fmt(sap_xep))
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_tokens',
+    tests: [
+      {
+        name: 'Test mẫu slide Lecture_05',
+        stdin: '6\n6 4 12 42 5 10\n3 9 5 24 14 2\n',
+        expected: '(6, 3) (12, 5) (10, 2)\n(42, 24)\n(4, 9) (5, 14) (6, 3) (10, 2) (12, 5) (42, 24)'
+      }
+    ]
+  },
+  {
     id: 'c2-so-nguyen-ki-bi',
-    order: 7,
+    order: 11,
     level: 2,
     levelName: 'List & File',
     points: 2.5,
@@ -512,7 +757,7 @@ print("Đã ghi xong SONGUYEN.OUT!")
   },
   {
     id: 'c2-numbers-coprime',
-    order: 8,
+    order: 12,
     level: 2,
     levelName: 'List & File',
     points: 2.5,
@@ -610,7 +855,7 @@ print("Đã ghi xong numbers.out!")
   },
   {
     id: 'c3-ma-hoa-ky-tu',
-    order: 9,
+    order: 13,
     level: 3,
     levelName: 'Dict & Xâu',
     points: 2.0,
@@ -681,7 +926,7 @@ print(f"Xong! Thường={thuong}, Hoa={hoa}, Số={so}, Đặc biệt={dac_biet}
   },
   {
     id: 'c3-seagames-dict',
-    order: 10,
+    order: 14,
     level: 3,
     levelName: 'Dict & Xâu',
     points: 2.5,
@@ -755,8 +1000,163 @@ print("Đã ghi xong seagames.out!")
     ]
   },
   {
+    id: 'c3-cua-hang-sach',
+    order: 15,
+    level: 3,
+    levelName: 'Dict & Xâu',
+    points: 2.0,
+    fileName: 'bai6_5_sach.py',
+    title: 'Thống kê bán sách 2 cửa hàng (Dictionary)',
+    source: 'Chương 6 (Lecture_06) · Bài 6-5',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập...")</code> rõ ràng khi nhập số đầu sách, tên sách, số lượng bán tại A và B, và tên sách cần tra cứu.',
+    description: `
+      <p>Công ty có 2 cửa hàng sách <strong>A</strong> và <strong>B</strong>. Nhập số đầu sách <code>n</code>, mỗi sách gồm 3 dòng: tên sách, số lượng bán ở A, số lượng bán ở B. Cuối cùng nhập tên 1 quyển sách cần tra cứu.</p>
+      <p>In ra kết quả:</p>
+      <ol>
+        <li>Các dòng <code>&lt;Tên sách&gt;: &lt;Tổng A+B&gt;</code> sắp xếp <strong>tăng dần</strong> theo tổng số lượng bán</li>
+        <li>Một dòng liệt kê tên các sách mà A bán <strong>nhiều hơn</strong> B (cách nhau dấu phẩy <code>, </code>; nếu không có in <code>Khong co</code>)</li>
+        <li>Tổng số quyển bán được của quyển sách cần tra cứu (nếu không tìm thấy in <code>0</code>)</li>
+      </ol>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Tổ chức Dictionary):</strong> Dùng 2 dict <code>store_a[ten] = sl_a</code> và <code>store_b[ten] = sl_b</code> (hoặc 1 dict tổng <code>tong[ten] = sl_a + sl_b</code>).',
+      '<strong>Bước 2 (Sắp xếp Dict):</strong> <code>sorted(tong.items(), key=lambda x: x[1])</code> sắp xếp theo tổng bán tăng dần.',
+      '<strong>Bước 3 (Tra cứu an toàn):</strong> Dùng <code>tong.get(ten_tim, 0)</code> để tránh lỗi <code>KeyError</code> khi tên sách không tồn tại.'
+    ],
+    hint: 'Khi tra cứu khóa trong dictionary, luôn ưu tiên <code>d.get(key, 0)</code> thay vì <code>d[key]</code> để không bị văng lỗi!',
+    starter: `n = int(input("Nhập số lượng đầu sách: "))
+store_a = {}
+store_b = {}
+tong = {}
+
+for i in range(n):
+    ten = input(f"Nhập tên sách thứ {i + 1}: ").strip()
+    sl_a = int(input(f"Nhập số lượng bán tại A: "))
+    sl_b = int(input(f"Nhập số lượng bán tại B: "))
+    store_a[ten] = sl_a
+    store_b[ten] = sl_b
+    tong[ten] = sl_a + sl_b
+
+ten_tim = input("Nhập tên sách cần tra cứu: ").strip()
+# TODO: Sắp xếp, lọc A > B và in kết quả tra cứu
+`,
+    solution: `n = int(input("Nhập số lượng đầu sách: "))
+store_a = {}
+store_b = {}
+tong = {}
+
+for i in range(n):
+    ten = input(f"Nhập tên sách thứ {i + 1}: ").strip()
+    sl_a = int(input(f"Nhập số lượng bán tại A: "))
+    sl_b = int(input(f"Nhập số lượng bán tại B: "))
+    store_a[ten] = sl_a
+    store_b[ten] = sl_b
+    tong[ten] = sl_a + sl_b
+
+ten_tim = input("Nhập tên sách cần tra cứu: ").strip()
+
+for ten, sl in sorted(tong.items(), key=lambda x: x[1]):
+    print(f"{ten}: {sl}")
+
+a_hon_b = [ten for ten in store_a if store_a[ten] > store_b[ten]]
+print(", ".join(a_hon_b) if a_hon_b else "Khong co")
+print(tong.get(ten_tim, 0))
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test 3 đầu sách',
+        stdin: '3\nPython\n10\n5\nDSA\n4\n8\nOOP\n6\n2\nPython\n',
+        expected: 'OOP: 8\nDSA: 12\nPython: 15\nPython, OOP\n15'
+      },
+      {
+        name: 'Test sách không tồn tại',
+        stdin: '2\nToan\n3\n5\nTin\n2\n4\nVatLy\n',
+        expected: 'Tin: 6\nToan: 8\nKhong co\n0'
+      }
+    ]
+  },
+  {
+    id: 'c3-kiem-tra-mat-khau',
+    order: 16,
+    level: 3,
+    levelName: 'Dict & Xâu',
+    points: 2.0,
+    fileName: 'bai6_6_matkhau.py',
+    title: 'Kiểm tra mật khẩu mạnh & số nguyên tố lớn nhất',
+    source: 'Chương 6 (Lecture_06) · Bài 6-6',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập mật khẩu cần kiểm tra: ")</code> rõ ràng và in 2 dòng kết quả dễ đọc.',
+    description: `
+      <p>Nhập một chuỗi mật khẩu từ bàn phím. Hãy kiểm tra và in ra <strong>2 dòng</strong>:</p>
+      <ol>
+        <li><code>HOP LE</code> nếu mật khẩu dài ≥ 8 kí tự và có đủ 4 loại: chữ hoa, chữ thường, chữ số, kí tự đặc biệt (không phải chữ/số/khoảng trắng); ngược lại in <code>KHONG HOP LE</code>.</li>
+        <li>Tìm <strong>số nguyên tố lớn nhất</strong> xuất hiện trong các cụm chữ số liên tiếp của mật khẩu (VD: <code>"Pass17@word101"</code> có các số <code>17</code> và <code>101</code> → max NT là <code>101</code>). Nếu không có số nguyên tố nào in <code>-1</code>.</li>
+      </ol>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Kiểm tra độ mạnh):</strong> Dùng hàm <code>any(...)</code> với <code>islower()</code>, <code>isupper()</code>, <code>isdigit()</code> và kí tự đặc biệt <code>not c.isalnum() and not c.isspace()</code>.',
+      '<strong>Bước 2 (Tách cụm số):</strong> Dùng regex <code>re.findall(r"\\d+", mk)</code> để lấy toàn bộ các số liên tiếp trong mật khẩu.',
+      '<strong>Bước 3 (Lọc số nguyên tố):</strong> Chuyển sang <code>int</code>, lọc qua <code>la_nguyen_to(x)</code> và in <code>max(...)</code> (hoặc <code>-1</code> nếu rỗng).'
+    ],
+    hint: '<code>re.findall(r"\\d+", mk)</code> là cách nhanh nhất và ít lỗi nhất để tách các số nguyên nằm lẫn trong chuỗi!',
+    starter: `import math, re
+
+def la_nguyen_to(x):
+    if x < 2:
+        return False
+    for i in range(2, math.isqrt(x) + 1):
+        if x % i == 0:
+            return False
+    return True
+
+mk = input("Nhập mật khẩu cần kiểm tra: ")
+# TODO: Kiểm tra tính hợp lệ và tìm số nguyên tố lớn nhất
+`,
+    solution: `import math, re
+
+def la_nguyen_to(x):
+    if x < 2:
+        return False
+    for i in range(2, math.isqrt(x) + 1):
+        if x % i == 0:
+            return False
+    return True
+
+mk = input("Nhập mật khẩu cần kiểm tra: ")
+hop_le = (
+    len(mk) >= 8
+    and any(c.islower() for c in mk)
+    and any(c.isupper() for c in mk)
+    and any(c.isdigit() for c in mk)
+    and any(not c.isalnum() and not c.isspace() for c in mk)
+)
+print("HOP LE" if hop_le else "KHONG HOP LE")
+
+nums = [int(x) for x in re.findall(r"\\d+", mk)]
+primes = [x for x in nums if la_nguyen_to(x)]
+print(max(primes) if primes else -1)
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test mật khẩu mạnh có NT',
+        stdin: 'Pass17@word101\n',
+        expected: 'HOP LE\n101'
+      },
+      {
+        name: 'Test mật khẩu yếu không có NT',
+        stdin: 'abc124\n',
+        expected: 'KHONG HOP LE\n-1'
+      }
+    ]
+  },
+  {
     id: 'c3-tong-ket-marathon',
-    order: 11,
+    order: 17,
     level: 3,
     levelName: 'Dict & Xâu',
     points: 3.0,
@@ -847,7 +1247,7 @@ print("Đã ghi xong MARATHON.OUT!")
   },
   {
     id: 'c4-tai-khoan-ngan-hang',
-    order: 12,
+    order: 18,
     level: 4,
     levelName: 'OOP',
     points: 2.5,
@@ -945,8 +1345,317 @@ print(f"So du lon nhat: {tk_max.ten} | {tk_max.so_du}")
     ]
   },
   {
+    id: 'c4-lop-time',
+    order: 19,
+    level: 4,
+    levelName: 'OOP',
+    points: 2.0,
+    fileName: 'bai9_6_time.py',
+    title: 'OOP: Lớp Time và nextSecond()',
+    source: 'Chương 9 (Lecture09) · Bài 9.6',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập giờ: ")</code>, <code>phút</code>, <code>giây</code> rõ ràng và in định dạng <code>hh:mm:ss</code>.',
+    description: `
+      <p>Xây dựng lớp <code>Time</code> có 3 thuộc tính <code>gio</code>, <code>phut</code>, <code>giay</code> cùng 2 phương thức:</p>
+      <ul>
+        <li><code>nextSecond()</code>: cộng thêm <strong>1 giây</strong> vào thời gian hiện tại theo đúng quy luật đồng hồ (60 giây → 1 phút, 60 phút → 1 giờ, 24 giờ → 0 giờ).</li>
+        <li><code>inThoiGian()</code>: trả về chuỗi định dạng <code>hh:mm:ss</code> (có số 0 ở đầu nếu nhỏ hơn 10).</li>
+      </ul>
+      <p>Nhập giờ, phút, giây và số bước <code>k</code> (số lần gọi <code>nextSecond()</code>). In ra thời gian sau <code>k</code> giây.</p>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Khởi tạo lớp):</strong> Viết <code>__init__(self, gio, phut, giay)</code> gán 3 thuộc tính.',
+      '<strong>Bước 2 (Xử lý tràn số):</strong> Trong <code>nextSecond()</code>, tăng <code>giay += 1</code>; nếu <code>giay == 60</code> thì đặt <code>0</code> và tăng <code>phut</code>; tương tự cho <code>phut</code> và <code>gio == 24</code>.',
+      '<strong>Bước 3 (Định dạng 2 chữ số):</strong> Dùng <code>f"{self.gio:02d}:{self.phut:02d}:{self.giay:02d}"</code>.'
+    ],
+    hint: 'Nhớ kiểm tra test biên kinh điển: <code>23:59:59</code> cộng 1 giây phải quay về <code>00:00:00</code>!',
+    starter: `class Time:
+    def __init__(self, gio=0, phut=0, giay=0):
+        self.gio = gio
+        self.phut = phut
+        self.giay = giay
+
+    def nextSecond(self):
+        # TODO
+        pass
+
+    def inThoiGian(self):
+        return f"{self.gio:02d}:{self.phut:02d}:{self.giay:02d}"
+
+g = int(input("Nhập giờ (0-23): "))
+p = int(input("Nhập phút (0-59): "))
+s = int(input("Nhập giây (0-59): "))
+k = int(input("Nhập số giây cộng thêm k: "))
+
+t = Time(g, p, s)
+for _ in range(k):
+    t.nextSecond()
+print(t.inThoiGian())
+`,
+    solution: `class Time:
+    def __init__(self, gio=0, phut=0, giay=0):
+        self.gio = gio
+        self.phut = phut
+        self.giay = giay
+
+    def nextSecond(self):
+        self.giay += 1
+        if self.giay == 60:
+            self.giay = 0
+            self.phut += 1
+            if self.phut == 60:
+                self.phut = 0
+                self.gio = (self.gio + 1) % 24
+
+    def inThoiGian(self):
+        return f"{self.gio:02d}:{self.phut:02d}:{self.giay:02d}"
+
+g = int(input("Nhập giờ (0-23): "))
+p = int(input("Nhập phút (0-59): "))
+s = int(input("Nhập giây (0-59): "))
+k = int(input("Nhập số giây cộng thêm k: "))
+
+t = Time(g, p, s)
+for _ in range(k):
+    t.nextSecond()
+print(t.inThoiGian())
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test qua nửa đêm (23:59:59 + 1s)',
+        stdin: '23\n59\n59\n1\n',
+        expected: '00:00:00'
+      },
+      {
+        name: 'Test cộng 65 giây',
+        stdin: '10\n59\n5\n65\n',
+        expected: '11:00:10'
+      }
+    ]
+  },
+  {
+    id: 'c4-dau-truong-huyen-thoai',
+    order: 20,
+    level: 4,
+    levelName: 'OOP',
+    points: 2.5,
+    fileName: 'oop_bai2_dautruong.py',
+    title: 'OOP: Đấu trường huyền thoại',
+    source: 'Tuần 12 · Ôn tập OOP · Bài 2',
+    ioType: 'stdio',
+    uxNote: 'Thêm Text Input rõ ràng cho tên và chỉ số máu/công/thủ của 2 nhân vật.',
+    description: `
+      <p>Xây dựng lớp <code>NhanVat(ten, mau, cong, thu)</code> với các phương thức:</p>
+      <ul>
+        <li><code>con_song()</code>: trả về <code>True</code> nếu <code>mau &gt; 0</code>.</li>
+        <li><code>nhan_sat_thuong(st)</code>: trừ máu, nếu âm đặt về <code>0</code>.</li>
+        <li><code>tan_cong(doi_thu)</code>: gây sát thương <code>max(1, self.cong - doi_thu.thu)</code> và trả về sát thương đã gây.</li>
+      </ul>
+      <p>Hai nhân vật thay phiên đánh (nhân vật 1 đánh trước). Mỗi lượt in:<br/><code>&lt;Tên_đánh&gt; tan cong &lt;Tên_bị_đánh&gt;: -&lt;ST&gt; HP, con &lt;Máu&gt; HP</code>.<br/>Dòng cuối: <code>Nguoi chien thang: &lt;Tên&gt; (con &lt;Máu&gt; HP)</code>.</p>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Thiết kế lớp):</strong> Viết đủ 3 phương thức theo đúng yêu cầu đề bài; nhớ chặn máu không âm bằng <code>max(0, self.mau - st)</code>.',
+      '<strong>Bước 2 (Vòng lặp trận đấu):</strong> Dùng <code>attacker, defender = nv1, nv2</code>. Sau mỗi lượt gọi <code>st = attacker.tan_cong(defender)</code> và in kết quả.',
+      '<strong>Bước 3 (Đổi lượt):</strong> Nếu đối thủ còn sống thì hoán đổi <code>attacker, defender = defender, attacker</code>; hết máu thì dừng và in người thắng.'
+    ],
+    hint: 'Hoán đổi 2 biến trong Python cực gọn: <code>a, b = b, a</code>.',
+    starter: `class NhanVat:
+    def __init__(self, ten, mau, cong, thu):
+        self.ten = ten
+        self.mau = mau
+        self.cong = cong
+        self.thu = thu
+
+    def con_song(self):
+        return self.mau > 0
+
+    def nhan_sat_thuong(self, st):
+        # TODO
+        pass
+
+    def tan_cong(self, doi_thu):
+        # TODO
+        return 0
+
+t1 = input("Nhập tên nhân vật 1: ").strip()
+m1, c1, th1 = map(int, input("Nhập máu, công, thủ NV1: ").split())
+t2 = input("Nhập tên nhân vật 2: ").strip()
+m2, c2, th2 = map(int, input("Nhập máu, công, thủ NV2: ").split())
+
+nv1 = NhanVat(t1, m1, c1, th1)
+nv2 = NhanVat(t2, m2, c2, th2)
+# TODO: Mô phỏng trận đấu theo lượt
+`,
+    solution: `class NhanVat:
+    def __init__(self, ten, mau, cong, thu):
+        self.ten = ten
+        self.mau = mau
+        self.cong = cong
+        self.thu = thu
+
+    def con_song(self):
+        return self.mau > 0
+
+    def nhan_sat_thuong(self, st):
+        self.mau = max(0, self.mau - st)
+
+    def tan_cong(self, doi_thu):
+        st = max(1, self.cong - doi_thu.thu)
+        doi_thu.nhan_sat_thuong(st)
+        return st
+
+t1 = input("Nhập tên nhân vật 1: ").strip()
+m1, c1, th1 = map(int, input("Nhập máu, công, thủ NV1: ").split())
+t2 = input("Nhập tên nhân vật 2: ").strip()
+m2, c2, th2 = map(int, input("Nhập máu, công, thủ NV2: ").split())
+
+nv1 = NhanVat(t1, m1, c1, th1)
+nv2 = NhanVat(t2, m2, c2, th2)
+
+a, b = nv1, nv2
+while nv1.con_song() and nv2.con_song():
+    st = a.tan_cong(b)
+    print(f"{a.ten} tan cong {b.ten}: -{st} HP, con {b.mau} HP")
+    if b.con_song():
+        a, b = b, a
+
+thang = nv1 if nv1.con_song() else nv2
+print(f"Nguoi chien thang: {thang.ten} (con {thang.mau} HP)")
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test mẫu Ôn tập OOP',
+        stdin: 'Hiep Si Rong\n100 30 10\nPhu Thuy Bong Dem\n80 25 5\n',
+        expected: 'Hiep Si Rong tan cong Phu Thuy Bong Dem: -25 HP, con 55 HP\nPhu Thuy Bong Dem tan cong Hiep Si Rong: -15 HP, con 85 HP\nHiep Si Rong tan cong Phu Thuy Bong Dem: -25 HP, con 30 HP\nPhu Thuy Bong Dem tan cong Hiep Si Rong: -15 HP, con 70 HP\nHiep Si Rong tan cong Phu Thuy Bong Dem: -25 HP, con 5 HP\nPhu Thuy Bong Dem tan cong Hiep Si Rong: -15 HP, con 55 HP\nHiep Si Rong tan cong Phu Thuy Bong Dem: -25 HP, con 0 HP\nNguoi chien thang: Hiep Si Rong (con 55 HP)'
+      }
+    ]
+  },
+  {
+    id: 'c4-point-circle',
+    order: 21,
+    level: 4,
+    levelName: 'OOP',
+    points: 2.5,
+    fileName: 'bt10_5_circle.py',
+    title: 'OOP Kế thừa: Point → Circle',
+    source: 'Chương 10 (Lecture10) · BT 10-5',
+    ioType: 'stdio',
+    uxNote: 'Dùng <code>input("Nhập tâm x, y và bán kính r hình tròn ...")</code> rõ ràng cho từng hình tròn.',
+    description: `
+      <p>Xây dựng lớp <code>Point(x, y)</code> có phương thức tính khoảng cách <code>khoang_cach(other)</code>, và lớp <code>Circle(Point)</code> thêm bán kính <code>r</code> cùng các phương thức <code>chu_vi()</code>, <code>dien_tich()</code>, <code>vi_tri(other)</code> (<code>TRUNG NHAU</code> / <code>NAM NGOAI</code> / <code>TIEP XUC NGOAI</code> / <code>GIAO NHAU</code> / <code>CHUA NHAU</code>).</p>
+      <p>Nhập <strong>3 hình tròn</strong> (mỗi hình 1 dòng gồm <code>x y r</code>). In ra:</p>
+      <ol>
+        <li>Vị trí tương đối giữa hình tròn 1 và hình tròn 2</li>
+        <li>3 hình tròn sắp xếp tăng dần theo diện tích: <code>Circle(x, y, r) - S=...</code> (làm tròn 2 chữ số)</li>
+        <li>Tổng chu vi của 3 hình tròn (làm tròn 2 chữ số)</li>
+      </ol>
+    `,
+    walkthrough: [
+      '<strong>Bước 1 (Kế thừa):</strong> Trong <code>Circle.__init__(self, x, y, r)</code> gọi <code>super().__init__(x, y)</code>.',
+      '<strong>Bước 2 (Vị trí tương đối):</strong> So sánh khoảng cách tâm <code>d = self.khoang_cach(other)</code> với <code>r1 + r2</code> và <code>|r1 - r2|</code>.',
+      '<strong>Bước 3 (Sắp xếp & tổng):</strong> Dùng <code>sorted(ds, key=lambda c: c.dien_tich())</code> và <code>sum(c.chu_vi() for c in ds)</code>.'
+    ],
+    hint: 'Ghi đè <code>__str__</code> trong <code>Circle</code> để in đẹp dạng <code>f"Circle({self.x:g}, {self.y:g}, {self.r:g}) - S={self.dien_tich():.2f}"</code>.',
+    starter: `import math
+
+class Point:
+    def __init__(self, x=0.0, y=0.0):
+        self.x = x
+        self.y = y
+
+    def khoang_cach(self, other):
+        return math.hypot(self.x - other.x, self.y - other.y)
+
+class Circle(Point):
+    def __init__(self, x=0.0, y=0.0, r=1.0):
+        super().__init__(x, y)
+        self.r = r
+
+    def chu_vi(self):
+        return 2 * math.pi * self.r
+
+    def dien_tich(self):
+        return math.pi * self.r * self.r
+
+    def vi_tri(self, other):
+        # TODO
+        return "GIAO NHAU"
+
+ds = []
+for i in range(3):
+    x, y, r = map(float, input(f"Nhập x y r hình tròn {i + 1}: ").split())
+    ds.append(Circle(x, y, r))
+
+# TODO: In vị trí tương đối (1, 2), sắp xếp theo diện tích và tổng chu vi
+`,
+    solution: `import math
+
+class Point:
+    def __init__(self, x=0.0, y=0.0):
+        self.x = x
+        self.y = y
+
+    def khoang_cach(self, other):
+        return math.hypot(self.x - other.x, self.y - other.y)
+
+class Circle(Point):
+    def __init__(self, x=0.0, y=0.0, r=1.0):
+        super().__init__(x, y)
+        self.r = r
+
+    def chu_vi(self):
+        return 2 * math.pi * self.r
+
+    def dien_tich(self):
+        return math.pi * self.r * self.r
+
+    def vi_tri(self, other):
+        d = self.khoang_cach(other)
+        if abs(d) < 1e-9 and abs(self.r - other.r) < 1e-9:
+            return "TRUNG NHAU"
+        if d > self.r + other.r + 1e-9:
+            return "NAM NGOAI"
+        if abs(d - (self.r + other.r)) <= 1e-9:
+            return "TIEP XUC NGOAI"
+        if d < abs(self.r - other.r) - 1e-9:
+            return "CHUA NHAU"
+        return "GIAO NHAU"
+
+    def __str__(self):
+        return f"Circle({self.x:g}, {self.y:g}, {self.r:g}) - S={self.dien_tich():.2f}"
+
+ds = []
+for i in range(3):
+    x, y, r = map(float, input(f"Nhập x y r hình tròn {i + 1}: ").split())
+    ds.append(Circle(x, y, r))
+
+print(ds[0].vi_tri(ds[1]))
+for c in sorted(ds, key=lambda c: c.dien_tich()):
+    print(c)
+print(f"Tong chu vi: {sum(c.chu_vi() for c in ds):.2f}")
+`,
+    requireInputPrompt: true,
+    matchMode: 'lines_strip',
+    tests: [
+      {
+        name: 'Test 2 hình tròn nằm ngoài nhau',
+        stdin: '0 0 2\n10 0 3\n1 1 1\n',
+        expected: 'NAM NGOAI\nCircle(1, 1, 1) - S=3.14\nCircle(0, 0, 2) - S=12.57\nCircle(10, 0, 3) - S=28.27\nTong chu vi: 37.70'
+      },
+      {
+        name: 'Test 2 hình tròn tiếp xúc ngoài',
+        stdin: '0 0 2\n5 0 3\n0 0 1\n',
+        expected: 'TIEP XUC NGOAI\nCircle(0, 0, 1) - S=3.14\nCircle(0, 0, 2) - S=12.57\nCircle(5, 0, 3) - S=28.27\nTong chu vi: 37.70'
+      }
+    ]
+  },
+  {
     id: 'c4-nguoi-xuat-sac',
-    order: 13,
+    order: 22,
     level: 4,
     levelName: 'OOP',
     points: 2.5,
@@ -1056,7 +1765,7 @@ else:
   },
   {
     id: 'c4-vehicle-sieu-xe',
-    order: 14,
+    order: 23,
     level: 4,
     levelName: 'OOP',
     points: 2.5,

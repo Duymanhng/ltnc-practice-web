@@ -12,10 +12,13 @@
 <body>
   <header class="topbar">
     <div class="brand">
+      <button class="btn-icon" id="btnToggleSidebar" title="Đóng / mở danh sách bài (Ctrl+B)" aria-label="Đóng mở danh sách bài">
+        ☰
+      </button>
       <div class="brand-logo">Py</div>
       <div>
         <h1>LTNC COMP294 · Luyện Code Thực Hành</h1>
-        <p class="subtitle">Từ cơ bản đến mục tiêu 7.0–7.5 điểm · Chấm tự động + Kiểm tra giao tiếp người dùng</p>
+        <p class="subtitle">Sát đề thi & bài giảng từng chương · Chấm tự động + Kiểm tra giao tiếp người dùng</p>
       </div>
     </div>
 
@@ -25,18 +28,22 @@
         <span id="pyStatusText">Đang tải Python...</span>
       </div>
       <div class="progress-pill">
-        <span id="progressText">0/14 đạt</span>
+        <span id="progressText">0/23 đạt</span>
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       </div>
       <button class="btn btn-secondary" id="btnRoadmap">Hướng ôn 7–7.5đ</button>
     </div>
   </header>
 
-  <div class="app-layout">
+  <div class="app-layout" id="appLayout">
     <!-- Sidebar -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <span class="sidebar-title">Danh sách bài ôn tập</span>
+        <button class="btn-collapse" id="btnCollapseSidebar" title="Thu gọn thanh bài">◀</button>
+      </div>
       <div class="filter-bar" id="filterBar">
-        <button class="chip active" data-filter="all">Tất cả (14)</button>
+        <button class="chip active" data-filter="all">Tất cả</button>
         <button class="chip" data-filter="1">Cơ bản</button>
         <button class="chip" data-filter="2">List & File</button>
         <button class="chip" data-filter="3">Dict & Xâu</button>
@@ -58,7 +65,7 @@
         <div class="tabs">
           <button class="tab active" data-tab="desc">Đề bài</button>
           <button class="tab" data-tab="io">Ví dụ & File</button>
-          <button class="tab" data-tab="hint">Gợi ý & Code mẫu</button>
+          <button class="tab" data-tab="hint">Hướng giải & Code mẫu</button>
         </div>
 
         <div class="tab-body active" id="tabDesc">
@@ -71,6 +78,7 @@
         </div>
 
         <div class="tab-body" id="tabHint">
+          <div class="walkthrough-box" id="problemWalkthrough"></div>
           <div class="hint-box" id="problemHint"></div>
           <div class="solution-wrapper">
             <button class="btn btn-secondary btn-sm" id="btnToggleSolution">Hiện code mẫu tham khảo</button>
@@ -102,10 +110,13 @@
           ></textarea>
         </div>
 
-        <div class="console-section">
+        <div class="console-section" id="consoleSection">
           <div class="console-tabs">
-            <button class="ctab active" data-ctab="grade">Kết quả chấm bài</button>
-            <button class="ctab" data-ctab="run">Chạy thử (Stdin/File)</button>
+            <div class="console-tabs-left">
+              <button class="ctab active" data-ctab="grade">Kết quả chấm bài</button>
+              <button class="ctab" data-ctab="run">Chạy thử (Stdin/File)</button>
+            </div>
+            <button class="btn-collapse-console" id="btnToggleConsole" title="Thu gọn / mở rộng vùng kết quả">▾ Thu gọn</button>
           </div>
 
           <div class="console-body active" id="ctabGrade">
@@ -149,7 +160,7 @@
             <span class="rm-tag tag-1">Chặng 1 · Mục tiêu +2.5đ</span>
             <h3>Cơ bản, Vòng lặp & Hàm</h3>
             <ul>
-              <li>Làm chắc: <strong>Tính tổng biểu thức</strong> (<code>math.factorial</code>), <strong>Hình kim cương số</strong> (vòng lặp lồng nhau), <strong>Tam giác sao file</strong>.</li>
+              <li>Làm chắc: <strong>Tính tổng biểu thức</strong>, <strong>Heron tam giác</strong>, <strong>Hình kim cương số</strong>, <strong>Tam giác sao file</strong>.</li>
               <li>Thuộc lòng 4 hàm số học: <code>la_nguyen_to(n)</code>, <code>la_chinh_phuong(n)</code>, <code>la_doi_xung(n)</code>, <code>math.gcd(a, b)</code>.</li>
               <li><strong>Thời gian phòng thi:</strong> 20 phút đầu.</li>
             </ul>
@@ -169,7 +180,7 @@
             <h3>Dictionary & Xử lý xâu</h3>
             <ul>
               <li>Chuẩn hóa họ tên: <code>" ".join(s.split()).title()</code>.</li>
-              <li>Cấu trúc Dict đếm & tính điểm (bài <strong>Seagames 32</strong>), sắp xếp bằng <code>sorted(d.items(), key=lambda x: -x[1])</code>.</li>
+              <li>Cấu trúc Dict đếm & tính điểm (<strong>Cửa hàng sách</strong>, <strong>Seagames 32</strong>), sắp xếp bằng <code>sorted(d.items(), key=lambda x: -x[1])</code>.</li>
               <li>Kiểm tra kí tự: <code>islower()</code>, <code>isupper()</code>, <code>isdigit()</code>.</li>
               <li><strong>Thời gian phòng thi:</strong> 30 phút.</li>
             </ul>
